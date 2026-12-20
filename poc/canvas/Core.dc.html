@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>共用：認養、等待、收成</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #1C1C1E; font-family: -apple-system, 'PingFang TC', 'Noto Sans TC', Arial, sans-serif; display: flex; flex-direction: column; overflow: hidden; position: relative">
+
+<sc-if value="{{isAdopt}}" hint-placeholder-val="{{true}}">
+<div style="flex: 1; padding: 56px 20px 28px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 13px; color: #6C6C70">頭：認養 · {{stepLabel}}</p>
+
+<sc-if value="{{isPlan}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h1 style="margin: 0; font-size: 28px">選一份方案</h1>
+<button onClick="{{pickSingle}}" style="text-align: left; padding: 16px; border-radius: 16px; background: #F2F2F7; border: 2px solid {{singleBorder}}; color: #1C1C1E"><span style="display: block; font-size: 17px; font-weight: 600">一人份</span><span style="display: block; margin-top: 4px; font-size: 14px; color: #6C6C70">一年約 42 公斤</span></button>
+<button onClick="{{pickFamily}}" style="text-align: left; padding: 16px; border-radius: 16px; background: #F2F2F7; border: 2px solid {{familyBorder}}; color: #1C1C1E"><span style="display: block; font-size: 17px; font-weight: 600">一家一年份</span><span style="display: block; margin-top: 4px; font-size: 14px; color: #6C6C70">一年約 170 公斤（4 口之家）</span></button>
+<p style="margin: 0; font-size: 13px; color: #6C6C70">期作：東部一期（約 140 天）· 價格待定 · Apple Pay（示範不付款）</p>
+</div>
+</sc-if>
+
+<sc-if value="{{isPack}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h1 style="margin: 0; font-size: 28px">選包裝樣式</h1>
+<p style="margin: 0; font-size: 14px; color: #6C6C70">收成後寄到家的米袋就是這個樣子。</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{packs}}" as="pk" hint-placeholder-count="3">
+<button onClick="{{pk.pick}}" style="padding: 10px 6px; border-radius: 14px; background: #F2F2F7; border: 2px solid {{pk.border}}; color: #1C1C1E; display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="width: 56px; height: 72px; border-radius: 8px; background: #D1D1D6; display: block"></span><span style="font-size: 13px">{{pk.label}}</span></button>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 12px; color: #6C6C70">米袋背面保留法定標示：品名、產地、重量、碾製日期、保存期限、廠商資料。</p>
+</div>
+</sc-if>
+
+<sc-if value="{{isName}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h1 style="margin: 0; font-size: 28px">幫你的田取名</h1>
+<label for="fname" style="font-size: 14px; font-weight: 600">田的名字</label>
+<input id="fname" value="{{name}}" onChange="{{onName}}" maxlength="20" placeholder="例如：小禾家的田" style="min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #C7C7CC; font-size: 17px; font-family: inherit">
+<sc-if value="{{nameErr}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 14px; color: #C4291C">請先輸入名字（1–20 字）</p></sc-if>
+<div style="align-self: center; margin-top: 8px; width: 140px; height: 180px; border-radius: 14px; background: #E5E5EA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px"><span style="font-size: 12px; color: #6C6C70">{{packLabel}}</span><span style="font-size: 16px; font-weight: 600">{{plate}}</span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{isSetup}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h1 style="margin: 0; font-size: 28px">讓田出現在你身邊</h1>
+<p style="margin: 0; font-size: 15px; color: #6C6C70">不用打開 App，也看得到米罐。</p>
+<div style="padding: 14px; border-radius: 16px; background: #F2F2F7; font-size: 15px">＋ 加入桌面小工具</div>
+<div style="padding: 14px; border-radius: 16px; background: #F2F2F7; font-size: 15px">＋ 加入 Apple Watch 錶面</div>
+<div style="padding: 14px; border-radius: 16px; background: #F2F2F7; font-size: 15px">開啟通知（一季約 9 次）</div>
+</div>
+</sc-if>
+
+<button onClick="{{next}}" style="margin-top: auto; min-height: 52px; border: 0; border-radius: 26px; background: #1C1C1E; color: #FFFFFF; font-size: 17px; font-weight: 600">{{nextLabel}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isHome}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1; overflow-y: auto; padding: 56px 20px 110px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 13px; color: #6C6C70">中段 · [農家名字] · [縣市、鄉鎮]</p>
+<h1 style="margin: 0; font-size: 28px">{{plate}}</h1>
+<div style="display: flex; gap: 16px; align-items: flex-end">
+<div style="width: 110px; height: 150px; border: 2px solid #1C1C1E; border-radius: 14px 14px 22px 22px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; flex: none"><div style="height: {{jarPct}}; background: #AEAEB2"></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; font-size: 13px; color: #6C6C70">米罐 · {{jarText}}</p>
+<p style="margin: 0; font-size: 24px; font-weight: 700">{{cur.title}}</p>
+<p style="margin: 0; font-size: 14px; color: #6C6C70">第 {{cur.day}} 天 · {{cur.date}}</p>
+</div>
+</div>
+<div style="padding: 14px; border-radius: 16px; background: #F2F2F7; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 13px; color: #6C6C70">農家的一句話（照片＋語音）</p>
+<p style="margin: 0; font-size: 15px">{{cur.note}}</p>
+</div>
+<div style="display: flex; gap: 10px">
+<button onClick="{{advance}}" style="flex: 1; min-height: 48px; border: 0; border-radius: 24px; background: #1C1C1E; color: #FFFFFF; font-size: 15px; font-weight: 600">{{advanceLabel}}</button>
+<button onClick="{{cheer}}" style="min-height: 48px; padding: 0 16px; border: 1px solid #C7C7CC; border-radius: 24px; background: #FFFFFF; color: #1C1C1E; font-size: 15px">替農家加油</button>
+</div>
+<sc-if value="{{cheered}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 13px; color: #6C6C70">已送出。農家回覆時，手腕會輕敲一下。</p></sc-if>
+<p style="margin: 8px 0 0; font-size: 15px; font-weight: 600">這一季的重要時刻</p>
+<sc-for list="{{moments}}" as="mo" hint-placeholder-count="9">
+<div style="display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid #E5E5EA; color: {{mo.color}}">
+<span style="width: 12px; height: 12px; border-radius: 6px; background: {{mo.dot}}; flex: none"></span>
+<span style="flex: 1; font-size: 15px">{{mo.title}}</span>
+<span style="font-size: 13px">{{mo.date}}</span>
+</div>
+</sc-for>
+<p style="margin: 0; font-size: 12px; color: #6C6C70">「跳到下一個時刻」只用於示範；正式版依實際農事前進。日期以台東一期作、2/10 插秧、約 140 天估算。</p>
+</div>
+<nav style="position: absolute; left: 70px; right: 70px; bottom: 28px; height: 60px; border-radius: 30px; background: #F2F2F7; border: 1px solid #D1D1D6; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; text-align: center; font-size: 12px">
+<span style="font-weight: 700">我的田</span><span style="color: #6C6C70">日誌</span><span style="color: #6C6C70">我的米</span>
+</nav>
+</sc-if>
+
+<sc-if value="{{isEnd}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1; padding: 56px 20px 28px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 13px; color: #6C6C70">尾：收成</p>
+<sc-if value="{{endUnbox}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 14px; align-items: center">
+<h1 style="align-self: stretch; margin: 0; font-size: 28px">你的新米到了</h1>
+<div style="width: 180px; height: 230px; border-radius: 18px; background: #E5E5EA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px"><span style="font-size: 13px; color: #6C6C70">{{packLabel}}</span><span style="font-size: 18px; font-weight: 700">{{plate}}</span><span style="font-size: 13px; color: #6C6C70">{{perShip}} 公斤 · 第 1 次寄送</span></div>
+<p style="margin: 0; font-size: 14px; color: #6C6C70; text-align: center">一季共 {{amount}} 公斤，分 4 次每季現碾寄出</p>
+<button onClick="{{toRecap}}" style="align-self: stretch; min-height: 52px; border: 0; border-radius: 26px; background: #1C1C1E; color: #FFFFFF; font-size: 17px; font-weight: 600">看這一季的回顧</button>
+</div>
+</sc-if>
+<sc-if value="{{endRecap}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 10px">
+<h1 style="margin: 0; font-size: 28px">一季回顧</h1>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{recap}}" as="rc" hint-placeholder-count="9">
+<div style="aspect-ratio: 1 / 1; border-radius: 10px; background: #E5E5EA; display: flex; align-items: flex-end; padding: 6px; box-sizing: border-box; font-size: 12px">{{rc.title}}</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 14px; color: #6C6C70">收成證書：{{plate}} · 與 [農家名字] 一起種完一季</p>
+<button onClick="{{renew}}" style="margin-top: auto; min-height: 52px; border: 0; border-radius: 26px; background: #1C1C1E; color: #FFFFFF; font-size: 17px; font-weight: 600">續認下一季（二期）</button>
+<button onClick="{{gift}}" style="min-height: 52px; border: 1px solid #C7C7CC; border-radius: 26px; background: #FFFFFF; color: #1C1C1E; font-size: 17px">送一塊田給朋友</button>
+</div>
+</sc-if>
+<sc-if value="{{endGift}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 12px">
+<h1 style="margin: 0; font-size: 28px">禮物已準備好</h1>
+<p style="margin: 0; font-size: 15px; color: #6C6C70">朋友收到後，會從「流程 C：收禮進入」開始。</p>
+<div style="padding: 16px; border-radius: 16px; background: #F2F2F7; font-size: 15px">分享禮物連結（示範）</div>
+<button onClick="{{toRecap}}" style="margin-top: auto; min-height: 48px; border: 1px solid #C7C7CC; border-radius: 24px; background: #FFFFFF; color: #1C1C1E; font-size: 15px">回到回顧</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"entry":{"editor":"enum","options":["A","B","C"],"default":"A"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { phase: 'adopt', step: props.entry === 'C' ? 'pack' : 'plan', plan: 'family', pack: 'kraft', name: '', nameErr: false, m: 0, cheered: false, endView: 'unbox' };
+  }
+  renderVals() {
+    const s = this.state;
+    const gift = this.props.entry === 'C';
+    const steps = gift ? ['pack', 'name', 'setup'] : ['plan', 'pack', 'name', 'setup'];
+    const idx = steps.indexOf(s.step);
+    const labels = { plan: '選方案', pack: '選包裝', name: '取名', setup: '放到身邊' };
+    const PACKS = [{ id: 'kraft', label: '素面牛皮' }, { id: 'stamp', label: '田名印章' }, { id: 'season', label: '節氣插畫' }];
+    const MOMENTS = [
+      { day: 0, date: '2/10', title: '插秧', note: '[農家錄音] 今天插秧，這塊田開始了。' },
+      { day: 7, date: '2/17', title: '轉綠扎根', note: '[農家錄音] 秧苗轉綠，根抓住土了。' },
+      { day: 25, date: '3/7', title: '分蘗', note: '[農家錄音] 一株長出好幾個分枝。' },
+      { day: 55, date: '4/6', title: '幼穗形成', note: '[農家錄音] 穗在莖裡成形了。' },
+      { day: 75, date: '4/26', title: '抽穗開花', note: '[農家錄音] 稻花開了，只開一兩個小時。' },
+      { day: 90, date: '5/11', title: '梅雨顧水', note: '[農家錄音] 雨多，要注意排水。' },
+      { day: 100, date: '5/21', title: '乳熟', note: '[農家錄音] 穀粒開始飽滿。' },
+      { day: 120, date: '6/10', title: '轉金黃', note: '[農家錄音] 田變金色了，再等一下。' },
+      { day: 140, date: '6/30', title: '收割', note: '[農家錄音] 收割完成，送去烘乾碾米。' }
+    ];
+    const m = s.m;
+    const last = MOMENTS.length - 1;
+    const amount = s.plan === 'single' ? 42 : 170;
+    const fill = m / last;
+    const packLabel = (PACKS.find((p) => p.id === s.pack) || PACKS[0]).label;
+    const plate = s.name.trim() ? s.name.trim() : '我的田';
+    const sel = '#1C1C1E', unsel = '#E5E5EA';
+    return {
+      isAdopt: s.phase === 'adopt', isHome: s.phase === 'home', isEnd: s.phase === 'end',
+      isPlan: s.step === 'plan', isPack: s.step === 'pack', isName: s.step === 'name', isSetup: s.step === 'setup',
+      stepLabel: (idx + 1) + '/' + steps.length + ' ' + labels[s.step] + (gift ? '（禮物已付款）' : ''),
+      singleBorder: s.plan === 'single' ? sel : unsel, familyBorder: s.plan === 'family' ? sel : unsel,
+      pickSingle: () => this.setState({ plan: 'single' }), pickFamily: () => this.setState({ plan: 'family' }),
+      packs: PACKS.map((p) => ({ label: p.label, border: s.pack === p.id ? sel : unsel, pick: () => this.setState({ pack: p.id }) })),
+      packLabel: packLabel, plate: plate, name: s.name, nameErr: s.nameErr,
+      onName: (e) => this.setState({ name: e.target.value, nameErr: false }),
+      nextLabel: s.step === 'setup' ? '完成，開始等待' : '下一步',
+      next: () => {
+        if (s.step === 'name' && !s.name.trim()) { this.setState({ nameErr: true }); return; }
+        if (idx < steps.length - 1) { this.setState({ step: steps[idx + 1] }); return; }
+        this.setState({ phase: 'home', m: 0 });
+      },
+      cur: MOMENTS[m], jarPct: Math.round(fill * 100) + '%',
+      jarText: Math.round(amount * fill) + ' / ' + amount + ' 公斤',
+      moments: MOMENTS.map((x, i) => ({ title: x.title, date: x.date, dot: i <= m ? '#1C1C1E' : '#D1D1D6', color: i <= m ? '#1C1C1E' : '#8E8E93' })),
+      advanceLabel: m < last ? '跳到下一個時刻（示範）' : '前往收成',
+      advance: () => { if (m < last) { this.setState({ m: m + 1, cheered: false }); } else { this.setState({ phase: 'end', endView: 'unbox' }); } },
+      cheered: s.cheered, cheer: () => this.setState({ cheered: true }),
+      endUnbox: s.endView === 'unbox', endRecap: s.endView === 'recap', endGift: s.endView === 'gift',
+      amount: amount, perShip: (amount / 4).toFixed(1),
+      recap: MOMENTS.map((x) => ({ title: x.title })),
+      toRecap: () => this.setState({ endView: 'recap' }), gift: () => this.setState({ endView: 'gift' }),
+      renew: () => this.setState({ phase: 'adopt', step: 'pack', m: 0, endView: 'unbox' })
+    };
+  }
+}
+</script>
+</body>
+</html>

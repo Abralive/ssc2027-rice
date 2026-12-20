@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>流程 A：先看田再認養（v3）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.press{transition:transform 160ms cubic-bezier(.2,.8,.2,1)}
+.press:active{transform:scale(.96)}
+.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
+@keyframes sheetIn{from{transform:translateY(110%)}}
+@keyframes bannerIn{from{transform:translateY(-24px) scale(.92);opacity:0}}
+@keyframes dropIn{from{transform:translateY(-70px) rotate(-6deg);opacity:0}}
+@keyframes fadeUp{from{transform:translateY(14px);opacity:0}}
+@keyframes wave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.sheet{animation:sheetIn 480ms cubic-bezier(.2,.9,.25,1)}
+.banner{animation:bannerIn 520ms cubic-bezier(.2,.9,.25,1.15)}
+.drop{animation:dropIn 760ms cubic-bezier(.2,.9,.3,1.2)}
+.step{animation:fadeUp 380ms cubic-bezier(.2,.8,.2,1)}
+.bar.on{animation:wave 900ms ease-in-out infinite}
+.live{animation:pulse 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.sheet,.banner,.drop,.step,.bar.on,.live{animation:none}.press:active{transform:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #000000; color: #1C1C1E; font-family: -apple-system, 'SF Pro Text', 'PingFang TC', 'Noto Sans TC', sans-serif; -webkit-font-smoothing: antialiased">
+
+<sc-if value="{{isToday}}" hint-placeholder-val="{{true}}">
+<div style="position: absolute; inset: 0">
+<dc-import name="Scene" stage="fallow" height="844" uid="a1" hint-size="390px,844px"></dc-import>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 600px; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.38) 35%, rgba(0,0,0,0.74))"></div>
+<div style="position: absolute; top: 54px; left: 16px; height: 36px; padding: 0 14px; border-radius: 18px; display: flex; align-items: center; gap: 8px; background: linear-gradient(140deg, rgba(255,255,255,0.34), rgba(255,255,255,0.10)); -webkit-backdrop-filter: blur(10px) saturate(210%) brightness(1.06); backdrop-filter: blur(10px) saturate(210%) brightness(1.06); border: 1px solid rgba(255,255,255,0.55); box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,0.85), inset -1px -1px 0 rgba(255,255,255,0.30), inset 0 0 16px rgba(255,255,255,0.22), 0 10px 28px rgba(0,0,0,0.18); font-size: 13px; font-weight: 600">
+<span class="live" style="width: 8px; height: 8px; border-radius: 4px; background: #34C759"></span>今天 · [縣市、鄉鎮]
+</div>
+<div class="step" style="position: absolute; left: 22px; right: 22px; bottom: 34px; display: flex; flex-direction: column; gap: 12px; color: #FFFFFF">
+<span style="font-size: 14px; font-weight: 600; opacity: 0.92">12/20 · 休耕期</span>
+<h1 style="margin: 0; font-size: 36px; line-height: 1.15; font-weight: 800; letter-spacing: -0.6px">田裡現在<br>開滿油菜花</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; opacity: 0.94">二期收割後種綠肥，2 月翻進土裡再插秧。<br>距離下一季插秧還有 [N] 天。</p>
+<button class="press" onClick="{{toReplay}}" style="margin-top: 10px; height: 56px; border: 0; border-radius: 28px; background: rgba(255,255,255,0.94); color: #1C1C1E; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path></svg>
+看上一季，1 分鐘
+</button>
+<button class="press" onClick="{{toFarmer}}" style="height: 44px; border: 0; background: transparent; color: #FFFFFF; font-size: 15px; font-weight: 600">認識種這塊田的人</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isReplay}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0">
+<dc-import name="Scene" stage="{{fr.stage}}" height="844" uid="ar" hint-size="390px,844px"></dc-import>
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 160px; background: linear-gradient(rgba(0,0,0,0.28), rgba(0,0,0,0))"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 560px; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.38) 35%, rgba(0,0,0,0.74))"></div>
+<button onClick="{{prev}}" aria-label="上一格" style="position: absolute; left: 0; top: 110px; width: 35%; bottom: 220px; border: 0; background: transparent; padding: 0"></button>
+<button onClick="{{nextF}}" aria-label="下一格" style="position: absolute; right: 0; top: 110px; width: 65%; bottom: 220px; border: 0; background: transparent; padding: 0"></button>
+<div style="position: absolute; top: 54px; left: 12px; right: 12px; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px" aria-hidden="true">
+<sc-for list="{{segs}}" as="sg" hint-placeholder-count="9">
+<span style="height: 3px; border-radius: 2px; background: {{sg.bg}}; transition: background 300ms"></span>
+</sc-for>
+</div>
+<div style="position: absolute; top: 70px; left: 14px; color: #FFFFFF; font-size: 13px; font-weight: 600; opacity: 0.95">上一季 · [農家名字]的田</div>
+<button class="press" onClick="{{toToday}}" aria-label="關閉" style="position: absolute; top: 66px; right: 14px; width: 40px; height: 40px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.55); background: linear-gradient(140deg, rgba(255,255,255,0.34), rgba(255,255,255,0.10)); -webkit-backdrop-filter: blur(10px) saturate(210%) brightness(1.06); backdrop-filter: blur(10px) saturate(210%) brightness(1.06); color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+<div style="position: absolute; left: 22px; right: 22px; bottom: 34px; display: flex; flex-direction: column; gap: 10px; color: #FFFFFF">
+<span style="font-size: 14px; font-weight: 600; opacity: 0.92">{{fr.date}} · 第 {{fr.day}} 天</span>
+<h1 style="margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -0.5px">{{fr.title}}</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; opacity: 0.94">{{fr.note}}</p>
+<sc-if value="{{isLast}}" hint-placeholder-val="{{false}}">
+<button class="press" onClick="{{toFarmer}}" style="margin-top: 8px; height: 56px; border: 0; border-radius: 28px; background: rgba(255,255,255,0.94); color: #1C1C1E; font-size: 17px; font-weight: 600">認識種這塊田的人</button>
+</sc-if>
+<sc-if value="{{notLast}}" hint-placeholder-val="{{true}}">
+<span style="font-size: 13px; opacity: 0.8">點右邊看下一格 · 點左邊回上一格</span>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isFarmer}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; background: #FFFFFF; display: flex; flex-direction: column">
+<div style="position: relative; height: 380px; flex: none">
+<div data-picture-slot style="position: absolute; inset: 0; background: #D9D4C7; display: flex; align-items: center; justify-content: center; color: #5E5446; font-size: 15px">農家照片</div>
+<button class="press" onClick="{{toToday}}" aria-label="返回" style="position: absolute; top: 50px; left: 16px; width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.55); background: linear-gradient(140deg, rgba(255,255,255,0.34), rgba(255,255,255,0.10)); -webkit-backdrop-filter: blur(10px) saturate(210%) brightness(1.06); backdrop-filter: blur(10px) saturate(210%) brightness(1.06); box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,0.85), inset -1px -1px 0 rgba(255,255,255,0.30), inset 0 0 16px rgba(255,255,255,0.22), 0 10px 28px rgba(0,0,0,0.18); color: #1C1C1E; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+</button>
+</div>
+<div class="step" style="flex: 1; min-height: 0; margin-top: -30px; position: relative; border-radius: 30px 30px 0 0; background: #FFFFFF; padding: 24px 22px 30px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; font-weight: 600; color: #4A7A2C">種這塊田的人</span>
+<h1 style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.5px">[農家名字]</h1>
+<span style="font-size: 15px; color: #6C6C70">[縣市、鄉鎮] · 種田 [N] 年</span>
+<div style="display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 8px; border-radius: 26px; background: #F2F2F7">
+<button class="press" onClick="{{togglePlay}}" aria-label="{{playLabel}}" style="width: 40px; height: 40px; flex: none; border-radius: 20px; border: 0; background: #4A7A2C; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{playing}}" hint-placeholder-val="{{false}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg></sc-if>
+<sc-if value="{{notPlaying}}" hint-placeholder-val="{{true}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path></svg></sc-if>
+</button>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; font-weight: 600">聽他說這塊田</span>
+<span style="height: 20px; display: flex; align-items: center; gap: 3px" aria-hidden="true">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="26">
+<span class="bar {{waveCls}}" style="width: 3px; height: {{b.h}}; border-radius: 2px; background: {{barColor}}; transform-origin: center; animation-delay: {{b.d}}"></span>
+</sc-for>
+</span>
+</span>
+<span style="font-size: 13px; color: #6C6C70">0:40</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="padding: 12px; border-radius: 18px; background: #F2F2F7"><div style="font-size: 12px; color: #6C6C70">田區面積</div><div style="margin-top: 2px; font-size: 16px; font-weight: 700">[ ] 公頃</div></div>
+<div style="padding: 12px; border-radius: 18px; background: #F2F2F7"><div style="font-size: 12px; color: #6C6C70">品種</div><div style="margin-top: 2px; font-size: 16px; font-weight: 700">[品種]</div></div>
+<div style="padding: 12px; border-radius: 18px; background: #F2F2F7"><div style="font-size: 12px; color: #6C6C70">種法</div><div style="margin-top: 2px; font-size: 16px; font-weight: 700">[種法]</div></div>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3C3C43">[這塊田的故事：種了多久、為什麼加入認養]</p>
+<button class="press" onClick="{{toCore}}" style="margin-top: auto; height: 56px; border: 0; border-radius: 28px; background: #4A7A2C; color: #FFFFFF; font-size: 17px; font-weight: 600">認養這塊田的下一季</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isCore}}" hint-placeholder-val="{{false}}">
+<dc-import name="CoreV3" entry="A" hint-size="390px,844px"></dc-import>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { phase: 'today', f: 0, playing: false };
+  }
+  componentWillUnmount() { clearInterval(this._it); clearTimeout(this._pt); }
+  startAuto() {
+    clearInterval(this._it);
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    this._it = setInterval(() => {
+      if (this.state.phase !== 'replay' || this.state.f >= 8) { clearInterval(this._it); return; }
+      this.setState({ f: this.state.f + 1 });
+    }, 2600);
+  }
+  renderVals() {
+    const s = this.state;
+    const F = [
+      ['2/10', 0, '插秧', 'transplant', '水放得淺淺的，秧苗才站得住。'],
+      ['2/17', 7, '轉綠扎根', 'establish', '秧苗從黃轉綠，根抓住土了。'],
+      ['3/7', 25, '分蘗', 'tiller', '一株分出好幾枝，田一天比一天綠。'],
+      ['4/6', 55, '幼穗形成', 'boot', '穗在莖裡成形，這段最怕缺水。'],
+      ['4/26', 75, '抽穗開花', 'heading', '稻花一朵只開一兩個小時。'],
+      ['5/11', 90, '梅雨顧水', 'heading', '雨多，要把水路顧好。'],
+      ['5/21', 100, '乳熟', 'milk', '穀粒裡還是白色的漿。'],
+      ['6/10', 120, '轉金黃', 'golden', '整片田變成金色了。'],
+      ['6/30', 140, '收割', 'harvested', '收割完成，送去烘乾、碾米。']
+    ];
+    const x = F[s.f];
+    const BARS = [6, 10, 16, 12, 20, 18, 12, 8, 14, 18, 14, 10, 8, 12, 16, 12, 8, 6, 10, 14, 12, 8, 6, 10, 8, 6];
+    return {
+      isToday: s.phase === 'today', isReplay: s.phase === 'replay', isFarmer: s.phase === 'farmer', isCore: s.phase === 'core',
+      toToday: () => { clearInterval(this._it); this.setState({ phase: 'today' }); },
+      toReplay: () => { this.setState({ phase: 'replay', f: 0 }); this.startAuto(); },
+      toFarmer: () => { clearInterval(this._it); this.setState({ phase: 'farmer' }); },
+      toCore: () => this.setState({ phase: 'core' }),
+      fr: { date: x[0], day: x[1], title: x[2], stage: x[3], note: x[4] },
+      segs: F.map((_, i) => ({ bg: i <= s.f ? '#FFFFFF' : 'rgba(255,255,255,0.35)' })),
+      isLast: s.f === 8, notLast: s.f < 8,
+      nextF: () => { if (s.f < 8) { this.setState({ f: s.f + 1 }); this.startAuto(); } },
+      prev: () => { if (s.f > 0) { this.setState({ f: s.f - 1 }); this.startAuto(); } },
+      playing: s.playing, notPlaying: !s.playing, playLabel: s.playing ? '暫停' : '播放農家的話',
+      togglePlay: () => {
+        clearTimeout(this._pt);
+        if (s.playing) { this.setState({ playing: false }); return; }
+        this.setState({ playing: true });
+        this._pt = setTimeout(() => this.setState({ playing: false }), 4000);
+      },
+      bars: BARS.map((h, i) => ({ h: h + 'px', d: ((i % 7) * -0.13).toFixed(2) + 's' })),
+      waveCls: s.playing ? 'on' : '', barColor: s.playing ? '#4A7A2C' : '#AEAEB2'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>Apple Watch：米罐（v3）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.press{transition:transform 160ms cubic-bezier(.2,.8,.2,1)}
+.press:active{transform:scale(.96)}
+@keyframes tapRing{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@keyframes fadeUp{from{transform:translateY(10px);opacity:0}}
+.ring{animation:tapRing 1.4s cubic-bezier(.2,.8,.2,1) infinite}
+.step{animation:fadeUp 360ms cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion: reduce){.ring,.step{animation:none}.press:active{transform:none}}
+</style>
+</helmet>
+<div style="width: 396px; height: 560px; box-sizing: border-box; padding: 20px; background: #F2F2F7; color: #1C1C1E; font-family: -apple-system, 'SF Pro Text', 'PingFang TC', 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<div role="tablist" aria-label="Watch 畫面" style="align-self: stretch; height: 40px; padding: 3px; border-radius: 20px; background: rgba(118,118,128,0.14); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="border: 0; border-radius: 17px; background: {{t.bg}}; box-shadow: {{t.shadow}}; color: #1C1C1E; font-size: 14px; font-weight: 600; transition: background 200ms">{{t.label}}</button>
+</sc-for>
+</div>
+<div style="width: 250px; height: 304px; border-radius: 70px; background: #1C1C1E; padding: 14px; box-sizing: border-box; box-shadow: 0 20px 40px rgba(0,0,0,0.25), inset 0 0 0 2px #3A3A3C">
+<div style="width: 100%; height: 100%; border-radius: 56px; background: #000000; overflow: hidden; position: relative; color: #FFFFFF">
+
+<sc-if value="{{isFace}}" hint-placeholder-val="{{true}}">
+<div class="step" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px">
+<span style="font-size: 13px; font-weight: 600; color: #A5D47A">週六 26</span>
+<span style="font-size: 62px; font-weight: 600; letter-spacing: -2px; line-height: 1">10:09</span>
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 10px; border-radius: 22px; background: #1C1C1E">
+<dc-import name="Jar" fill="0.5" width="30" dark="{{true}}" uid="wf" hint-size="30px,39px"></dc-import>
+<span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">抽穗開花</span><span style="font-size: 12px; color: #AEAEB2">第 75 天</span></span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isStack}}" hint-placeholder-val="{{false}}">
+<div class="step" style="position: absolute; inset: 0; padding: 30px 16px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 8px">
+<span style="font-size: 13px; color: #AEAEB2; padding-left: 6px">10:09</span>
+<div style="border-radius: 26px; background: linear-gradient(160deg, #2D4A1E, #1E2A1F); padding: 14px; display: flex; gap: 12px; align-items: center">
+<dc-import name="Jar" fill="0.5" width="40" dark="{{true}}" uid="ws" hint-size="40px,52px"></dc-import>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700">小禾家的田</span><span style="font-size: 13px; color: #D1E8BF">收割還有 65 天</span></span>
+</div>
+<div style="border-radius: 22px; background: #1C1C1E; height: 46px; opacity: 0.6"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{isMoment}}" hint-placeholder-val="{{false}}">
+<div class="step" style="position: absolute; inset: 0; padding: 24px 18px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center">
+<span style="position: relative; width: 58px; height: 58px; display: flex; align-items: center; justify-content: center">
+<span class="ring" style="position: absolute; inset: 0; border-radius: 29px; border: 2px solid #7CC24E"></span>
+<span style="width: 46px; height: 46px; border-radius: 23px; background: #4A7A2C; display: flex; align-items: center; justify-content: center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"></path><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6z"></path><path d="M12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"></path></svg>
+</span>
+</span>
+<span style="font-size: 20px; font-weight: 700">稻花開了</span>
+<span style="font-size: 14px; color: #C7C7CC; line-height: 1.4">一朵只開一兩個小時</span>
+<button class="press" onClick="{{cheer}}" style="margin-top: 4px; height: 40px; padding: 0 18px; border-radius: 20px; border: 0; background: {{cheerBg}}; color: {{cheerFg}}; font-size: 15px; font-weight: 600">{{cheerLabel}}</button>
+</div>
+</sc-if>
+
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #6C6C70; text-align: center">{{caption}}</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":396,"height":560}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { view: 'face', cheered: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const T = [['face', '錶面'], ['stack', '智慧型堆疊'], ['moment', '重要時刻']];
+    const C = {
+      face: '錶面複雜功能：米罐。抬手就看得到現在長到哪。',
+      stack: '智慧型堆疊：快收割的那幾週自動排到最上面。',
+      moment: '只有重要時刻才輕敲手腕一下，一季約 9 次。不做步數換成長，也不做打卡。'
+    };
+    return {
+      tabs: T.map(([id, label]) => ({ label, on: s.view === id ? 'true' : 'false', bg: s.view === id ? '#FFFFFF' : 'transparent', shadow: s.view === id ? '0 2px 8px rgba(0,0,0,0.12)' : 'none', pick: () => this.setState({ view: id, cheered: false }) })),
+      isFace: s.view === 'face', isStack: s.view === 'stack', isMoment: s.view === 'moment',
+      caption: C[s.view],
+      cheer: () => this.setState({ cheered: true }),
+      cheerLabel: s.cheered ? '已替農家加油' : '替農家加油',
+      cheerBg: s.cheered ? '#2C2C2E' : '#4A7A2C', cheerFg: '#FFFFFF'
+    };
+  }
+}
+</script>
+</body>
+</html>

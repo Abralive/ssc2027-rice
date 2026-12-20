@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>流程 B：先試養再決定</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #1C1C1E; font-family: -apple-system, 'PingFang TC', 'Noto Sans TC', Arial, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<sc-if value="{{isIntro}}" hint-placeholder-val="{{true}}">
+<div style="flex: 1; padding: 56px 20px 28px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 13px; color: #6C6C70">B1 · 免費試養</p>
+<div style="height: 300px; border-radius: 18px; background: #D1D1D6; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #48484A">一塊示範田（照片）</div>
+<h1 style="margin: 0; font-size: 28px">用 7 天，走完一季</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #48484A">把上一季濃縮成 7 天：每天早上解鎖一個階段，米罐慢慢裝滿，第 7 天收割。不用付款。</p>
+<button onClick="{{start}}" style="margin-top: auto; min-height: 52px; border: 0; border-radius: 26px; background: #1C1C1E; color: #FFFFFF; font-size: 17px; font-weight: 600">開始試養</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isTrial}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="padding: 12px 14px; border-radius: 18px; background: #F2F2F7; border: 1px solid #D1D1D6; display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0; font-size: 12px; color: #6C6C70">通知 · 早上 8:00</p>
+<p style="margin: 0; font-size: 15px; font-weight: 600">試養第 {{day}} 天：{{stage.title}}</p>
+</div>
+<p style="margin: 8px 0 0; font-size: 13px; color: #6C6C70">B2 · 試養第 {{day}} / 7 天 · 上一季的田</p>
+<div style="display: flex; gap: 16px; align-items: flex-end">
+<div style="width: 110px; height: 150px; border: 2px solid #1C1C1E; border-radius: 14px 14px 22px 22px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; flex: none"><div style="height: {{jarPct}}; background: #AEAEB2"></div></div>
+<div><p style="margin: 0; font-size: 26px; font-weight: 700">{{stage.title}}</p><p style="margin: 4px 0 0; font-size: 14px; color: #6C6C70">實際是第 {{stage.real}} 天 · 米罐 {{jarPct}}</p></div>
+</div>
+<div style="height: 180px; border-radius: 18px; background: #D1D1D6; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #48484A">當天照片＋農家一句話</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="7">
+<span style="height: 8px; border-radius: 4px; background: {{d.color}}"></span>
+</sc-for>
+</div>
+<button onClick="{{nextDay}}" style="margin-top: auto; min-height: 52px; border: 0; border-radius: 26px; background: #1C1C1E; color: #FFFFFF; font-size: 17px; font-weight: 600">{{nextLabel}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isDecide}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1; padding: 56px 20px 28px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 13px; color: #6C6C70">B3 · 第 7 天：收割</p>
+<div style="width: 140px; height: 190px; align-self: center; border: 2px solid #1C1C1E; border-radius: 18px 18px 28px 28px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden"><div style="height: 100%; background: #AEAEB2"></div></div>
+<h1 style="margin: 0; font-size: 28px">這是上一季的田</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #48484A">這一季是真的，要等約 140 天，收成後新米會寄到你家。要一起等嗎？</p>
+<button onClick="{{toCore}}" style="margin-top: auto; min-height: 52px; border: 0; border-radius: 26px; background: #1C1C1E; color: #FFFFFF; font-size: 17px; font-weight: 600">認養這一季</button>
+<button onClick="{{notNow}}" style="min-height: 52px; border: 1px solid #C7C7CC; border-radius: 26px; background: #FFFFFF; color: #1C1C1E; font-size: 17px">先不要，插秧日提醒我</button>
+<sc-if value="{{remind}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 13px; color: #6C6C70; text-align: center">好的，插秧日會通知你。</p></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isCore}}" hint-placeholder-val="{{false}}">
+<dc-import name="Core" entry="B" hint-size="390px,844px"></dc-import>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { phase: 'intro', day: 1, remind: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const D = [['插秧', 0], ['轉綠扎根', 7], ['分蘗', 25], ['抽穗開花', 75], ['乳熟', 100], ['轉金黃', 120], ['收割', 140]];
+    const st = D[s.day - 1];
+    return {
+      isIntro: s.phase === 'intro', isTrial: s.phase === 'trial', isDecide: s.phase === 'decide', isCore: s.phase === 'core',
+      start: () => this.setState({ phase: 'trial', day: 1 }),
+      day: s.day, stage: { title: st[0], real: st[1] },
+      jarPct: Math.round((s.day / 7) * 100) + '%',
+      dots: D.map((x, i) => ({ color: i < s.day ? '#1C1C1E' : '#D1D1D6' })),
+      nextLabel: s.day < 7 ? '到隔天（示範）' : '看收成',
+      nextDay: () => { if (s.day < 7) { this.setState({ day: s.day + 1 }); } else { this.setState({ phase: 'decide' }); } },
+      toCore: () => this.setState({ phase: 'core' }),
+      remind: s.remind, notNow: () => this.setState({ remind: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

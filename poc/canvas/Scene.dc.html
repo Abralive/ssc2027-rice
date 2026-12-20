@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>元件：田的樣子</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; height: {{h}}; position: relative; overflow: hidden; background: {{sky1}}">
+<svg viewBox="0 0 390 470" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block" aria-hidden="true">
+<defs>
+<linearGradient id="sky-{{uid}}" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="{{sky1}}"></stop>
+<stop offset="1" stop-color="{{sky2}}"></stop>
+</linearGradient>
+<linearGradient id="fld-{{uid}}" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="{{field1}}"></stop>
+<stop offset="1" stop-color="{{field2}}"></stop>
+</linearGradient>
+</defs>
+<rect x="0" y="0" width="390" height="470" fill="url(#sky-{{uid}})"></rect>
+<circle cx="300" cy="78" r="26" fill="{{sun}}" opacity="0.55"></circle>
+<path d="M0 168 L38 132 L70 150 L112 104 L150 140 L196 96 L236 136 L270 112 L318 146 L352 120 L390 140 L390 196 L0 196 Z" fill="{{mtn1}}"></path>
+<path d="M0 182 L52 160 L96 176 L140 150 L190 172 L232 158 L280 178 L330 156 L390 174 L390 200 L0 200 Z" fill="{{mtn2}}"></path>
+<rect x="0" y="190" width="390" height="280" fill="url(#fld-{{uid}})"></rect>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="12">
+<line x1="{{r.x1}}" y1="190" x2="{{r.x2}}" y2="470" stroke="{{rowColor}}" stroke-width="1" opacity="0.5"></line>
+</sc-for>
+<sc-for list="{{tufts}}" as="t" hint-placeholder-count="40">
+<path d="{{t.d}}" stroke="{{t.c}}" stroke-width="{{t.w}}" fill="none" stroke-linecap="round"></path>
+</sc-for>
+<sc-for list="{{heads}}" as="p" hint-placeholder-count="20">
+<path d="{{p.d}}" stroke="{{panicle}}" stroke-width="{{p.w}}" fill="none" stroke-linecap="round"></path>
+</sc-for>
+<sc-for list="{{flowers}}" as="f" hint-placeholder-count="20">
+<circle cx="{{f.x}}" cy="{{f.y}}" r="{{f.r}}" fill="#F2D33D"></circle>
+</sc-for>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stage":{"editor":"enum","options":["fallow","transplant","establish","tiller","boot","heading","milk","golden","harvested"],"default":"heading"},"height":{"editor":null},"uid":{"editor":null},"$preview":{"width":390,"height":470}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const stage = this.props.stage || 'heading';
+    const P = {
+      fallow:     { sky: ['#CFE0EA', '#F1EEDC'], fld: ['#B9C36A', '#8FA046'], plant: '#6E8B3A', h: 9,  pan: null, w: 1.2, flower: true },
+      transplant: { sky: ['#C9DDEC', '#EEF1EC'], fld: ['#B7C9D3', '#8FA3AE'], plant: '#6F9A45', h: 8,  pan: null, w: 1.1, sparse: true },
+      establish:  { sky: ['#C4DCEE', '#EDF2EA'], fld: ['#A9BFC4', '#7F9A8C'], plant: '#5E9A3C', h: 13, pan: null, w: 1.3 },
+      tiller:     { sky: ['#BBD8EF', '#E9F1E6'], fld: ['#8FB45E', '#5F8A36'], plant: '#4F8A2E', h: 22, pan: null, w: 1.5 },
+      boot:       { sky: ['#B6D5F0', '#E6EFE2'], fld: ['#6E9E44', '#4C7A2A'], plant: '#3F7626', h: 30, pan: null, w: 1.6 },
+      heading:    { sky: ['#B3D3F0', '#E8EFE0'], fld: ['#6A9640', '#466F26'], plant: '#3D7024', h: 34, pan: '#C9C27A', w: 1.6 },
+      milk:       { sky: ['#B8CFE6', '#ECEBD8'], fld: ['#8C9E46', '#61752E'], plant: '#5E7A2A', h: 34, pan: '#D8C86E', w: 1.6 },
+      golden:     { sky: ['#C6D9EA', '#F4E9CC'], fld: ['#D6B04A', '#A7822A'], plant: '#B58F34', h: 33, pan: '#E7C25A', w: 1.6, droop: true },
+      harvested:  { sky: ['#D2DEE6', '#F2EAD8'], fld: ['#BFA26A', '#8E7442'], plant: '#8D7240', h: 5,  pan: null, w: 1.4 }
+    };
+    const s = P[stage] || P.heading;
+    const vpx = 195, vpy = 150;
+    const rows = [];
+    for (let k = -12; k <= 12; k++) {
+      const xb = vpx + k * 46;
+      rows.push({ x1: (vpx + (xb - vpx) * (40 / 320)).toFixed(1), x2: xb });
+    }
+    const tufts = [], heads = [], flowers = [];
+    for (let j = 0; j < 9; j++) {
+      const y = 196 + Math.pow(j / 8, 1.5) * 262;
+      const sc = 0.22 + ((y - 190) / 280) * 1.05;
+      const stepK = y > 300 ? 0.5 : 1;
+      for (let k = -12; k <= 12; k += stepK) {
+        if (s.sparse && (Math.round(k * 2) + j) % 2) continue;
+        const xb = vpx + k * 46;
+        const x = vpx + (xb - vpx) * ((y - vpy) / 320);
+        if (x < -10 || x > 400) continue;
+        const h = s.h * sc, sp = 4.2 * sc;
+        const w = (s.w * Math.max(sc, 0.5)).toFixed(2);
+        tufts.push({ d: `M${x.toFixed(1)} ${y.toFixed(1)} Q${(x - sp * 0.4).toFixed(1)} ${(y - h * 0.5).toFixed(1)} ${(x - sp).toFixed(1)} ${(y - h).toFixed(1)} M${x.toFixed(1)} ${y.toFixed(1)} L${x.toFixed(1)} ${(y - h * 1.12).toFixed(1)} M${x.toFixed(1)} ${y.toFixed(1)} Q${(x + sp * 0.4).toFixed(1)} ${(y - h * 0.5).toFixed(1)} ${(x + sp).toFixed(1)} ${(y - h).toFixed(1)}`, c: s.plant, w });
+        if (s.pan) {
+          const tx = x, ty = y - h * 1.12, dr = s.droop ? 1 : 0.55;
+          heads.push({ d: `M${tx.toFixed(1)} ${ty.toFixed(1)} Q${(tx + 3 * sc).toFixed(1)} ${(ty - 2 * sc).toFixed(1)} ${(tx + 5 * sc * dr + 1).toFixed(1)} ${(ty + 5 * sc * dr).toFixed(1)}`, w: (2.2 * Math.max(sc, 0.5)).toFixed(2) });
+        }
+        if (s.flower && (Math.round(k * 2) + j) % 2 === 0) {
+          flowers.push({ x: (x + sp * 0.2).toFixed(1), y: (y - h * 1.1).toFixed(1), r: (2.4 * sc + 0.6).toFixed(1) });
+        }
+      }
+    }
+    const hh = this.props.height;
+    return {
+      uid: this.props.uid || 's', h: hh ? hh + 'px' : '470px',
+      sky1: s.sky[0], sky2: s.sky[1], field1: s.fld[0], field2: s.fld[1],
+      mtn1: '#9DB0BE', mtn2: '#7F9482', sun: '#FFFDF3', rowColor: s.fld[1],
+      panicle: s.pan || 'none', rows, tufts, heads, flowers
+    };
+  }
+}
+</script>
+</body>
+</html>

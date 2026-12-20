@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>流程 C：收禮進入</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #1C1C1E; font-family: -apple-system, 'PingFang TC', 'Noto Sans TC', Arial, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<sc-if value="{{isMsg}}" hint-placeholder-val="{{true}}">
+<div style="flex: 1; padding: 56px 20px 28px; display: flex; flex-direction: column; gap: 12px; background: #F2F2F7">
+<p style="margin: 0; font-size: 13px; color: #6C6C70">C1 · 從訊息收到連結（不用先下載）</p>
+<div style="align-self: flex-start; max-width: 280px; padding: 12px 14px; border-radius: 18px; background: #E5E5EA; font-size: 16px; line-height: 1.45">[送禮者] 送你一塊東部的田，這一季的新米會寄到你家。</div>
+<button onClick="{{open}}" style="align-self: flex-start; width: 260px; text-align: left; padding: 0; border: 1px solid #D1D1D6; border-radius: 16px; background: #FFFFFF; overflow: hidden; color: #1C1C1E">
+<span style="display: block; height: 130px; background: #D1D1D6"></span>
+<span style="display: block; padding: 10px 12px; font-size: 15px; font-weight: 600">你收到一塊田</span>
+<span style="display: block; padding: 0 12px 12px; font-size: 13px; color: #6C6C70">點一下打開（App Clip）</span>
+</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isCard}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1; padding: 56px 20px 28px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 13px; color: #6C6C70">C2 · 禮物卡</p>
+<div style="height: 300px; border-radius: 20px; background: #E5E5EA; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; box-sizing: border-box; gap: 6px">
+<p style="margin: 0; font-size: 13px; color: #6C6C70">來自 [送禮者]</p>
+<p style="margin: 0; font-size: 20px; font-weight: 700">「[送禮者寫的一句話]」</p>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #48484A">台東一期作，約 140 天。收成後新米分 4 次寄到你家，不用付款。</p>
+<button onClick="{{accept}}" style="margin-top: auto; min-height: 52px; border: 0; border-radius: 26px; background: #1C1C1E; color: #FFFFFF; font-size: 17px; font-weight: 600">收下這塊田</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isYours}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1; padding: 56px 20px 28px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 13px; color: #6C6C70">C3 · 田已經是你的</p>
+<div style="height: 300px; border-radius: 18px; background: #D1D1D6; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #48484A">你的田（照片）＋空的米罐</div>
+<h1 style="margin: 0; font-size: 28px">這一季，這塊田是你的</h1>
+<p style="margin: 0; font-size: 15px; color: #6C6C70">接下來只要選包裝、取名字。</p>
+<button onClick="{{toCore}}" style="margin-top: auto; min-height: 52px; border: 0; border-radius: 26px; background: #1C1C1E; color: #FFFFFF; font-size: 17px; font-weight: 600">繼續</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isCore}}" hint-placeholder-val="{{false}}">
+<dc-import name="Core" entry="C" hint-size="390px,844px"></dc-import>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { phase: 'msg' };
+  }
+  renderVals() {
+    const p = this.state.phase;
+    const go = (phase) => () => this.setState({ phase });
+    return {
+      isMsg: p === 'msg', isCard: p === 'card', isYours: p === 'yours', isCore: p === 'core',
+      open: go('card'), accept: go('yours'), toCore: go('core')
+    };
+  }
+}
+</script>
+</body>
+</html>

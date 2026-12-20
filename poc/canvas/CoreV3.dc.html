@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>共用：認養、等待、收成（v3）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.press{transition:transform 160ms cubic-bezier(.2,.8,.2,1)}
+.press:active{transform:scale(.96)}
+.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
+@keyframes sheetIn{from{transform:translateY(110%)}}
+@keyframes bannerIn{from{transform:translateY(-24px) scale(.92);opacity:0}}
+@keyframes dropIn{from{transform:translateY(-70px) rotate(-6deg);opacity:0}}
+@keyframes fadeUp{from{transform:translateY(14px);opacity:0}}
+@keyframes wave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.sheet{animation:sheetIn 480ms cubic-bezier(.2,.9,.25,1)}
+.banner{animation:bannerIn 520ms cubic-bezier(.2,.9,.25,1.15)}
+.drop{animation:dropIn 760ms cubic-bezier(.2,.9,.3,1.2)}
+.step{animation:fadeUp 380ms cubic-bezier(.2,.8,.2,1)}
+.bar.on{animation:wave 900ms ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.sheet,.banner,.drop,.step,.bar.on{animation:none}.press:active{transform:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F2F2F7; color: #1C1C1E; font-family: -apple-system, 'SF Pro Text', 'PingFang TC', 'Noto Sans TC', sans-serif; -webkit-font-smoothing: antialiased">
+
+<sc-if value="{{isAdopt}}" hint-placeholder-val="{{true}}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column">
+<div style="position: absolute; inset: 0">
+<dc-import name="Scene" stage="{{adoptStage}}" height="844" uid="adopt" hint-size="390px,844px"></dc-import>
+</div>
+<div style="height: 300px; flex: none; position: relative">
+<div style="position: absolute; top: 58px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; padding: 8px 12px; border-radius: 20px; background: linear-gradient(140deg, rgba(255,255,255,0.34), rgba(255,255,255,0.10)); -webkit-backdrop-filter: blur(10px) saturate(210%) brightness(1.06); backdrop-filter: blur(10px) saturate(210%) brightness(1.06); box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,0.85), inset -1px -1px 0 rgba(255,255,255,0.30), inset 0 0 16px rgba(255,255,255,0.22), 0 10px 28px rgba(0,0,0,0.18)">
+<sc-for list="{{segs}}" as="sg" hint-placeholder-count="4">
+<span style="width: 26px; height: 4px; border-radius: 2px; background: {{sg.bg}}; transition: background 300ms"></span>
+</sc-for>
+</div>
+<sc-if value="{{canBack}}" hint-placeholder-val="{{false}}">
+<button class="press" onClick="{{back}}" aria-label="上一步" style="position: absolute; top: 50px; left: 16px; width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.55); background: linear-gradient(140deg, rgba(255,255,255,0.34), rgba(255,255,255,0.10)); -webkit-backdrop-filter: blur(10px) saturate(210%) brightness(1.06); backdrop-filter: blur(10px) saturate(210%) brightness(1.06); box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,0.85), inset -1px -1px 0 rgba(255,255,255,0.30), inset 0 0 16px rgba(255,255,255,0.22), 0 10px 28px rgba(0,0,0,0.18); display: flex; align-items: center; justify-content: center; color: #1C1C1E">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+</button>
+</sc-if>
+</div>
+<div style="flex: 1; min-height: 0; margin-top: -30px; position: relative; background: rgba(255,255,255,0.74); -webkit-backdrop-filter: blur(34px) saturate(190%); backdrop-filter: blur(34px) saturate(190%); border-radius: 32px 32px 0 0; display: flex; flex-direction: column; padding: 26px 22px 30px; gap: 14px; box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.9), 0 -8px 30px rgba(0,0,0,0.08)">
+<div class="hs" style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden">
+
+<sc-if value="{{isPlan}}" hint-placeholder-val="{{true}}">
+<div class="step" style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.4px">選一份方案</h2>
+<p style="margin: 0 0 4px; font-size: 15px; color: #6C6C70">東部一期作 · 2 月插秧、6 月底收割 · 約 140 天</p>
+<sc-for list="{{plans}}" as="p" hint-placeholder-count="2">
+<button class="press" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 22px; border: 2px solid {{p.ring}}; background: {{p.bg}}; text-align: left; color: #1C1C1E; transition: border-color 200ms, background 200ms">
+<span style="width: 46px; height: 46px; flex: none; border-radius: 23px; background: #E9F0E2; display: flex; align-items: center; justify-content: center; color: #4A7A2C">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z"></path><path d="M8 7c0-2 1.5-3 4-3s4 1 4 3"></path></svg>
+</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 17px; font-weight: 600">{{p.title}}</span>
+<span style="font-size: 14px; color: #6C6C70">{{p.sub}}</span>
+</span>
+<span style="font-size: 15px; font-weight: 600; color: #3C3C43">[價格]</span>
+<span style="width: 24px; height: 24px; flex: none; border-radius: 12px; background: {{p.dot}}; border: 1.5px solid {{p.dotRing}}; display: flex; align-items: center; justify-content: center; color: #FFFFFF">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+</span>
+</button>
+</sc-for>
+<p style="margin: 2px 0 0; font-size: 13px; color: #6C6C70">價格待定。試做版不會真的付款。</p>
+</div>
+</sc-if>
+
+<sc-if value="{{isName}}" hint-placeholder-val="{{false}}">
+<div class="step" style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.4px">幫這塊田取個名字</h2>
+<p style="margin: 0; font-size: 15px; color: #6C6C70">名字會印在米袋上，也會出現在小工具。</p>
+<label for="fieldname" style="font-size: 13px; font-weight: 600; color: #3C3C43; margin-top: 4px">田的名字</label>
+<input id="fieldname" value="{{name}}" onChange="{{onName}}" maxlength="10" placeholder="例如：小禾家的田" style="height: 54px; padding: 0 16px; border-radius: 16px; border: 0; background: rgba(118,118,128,0.12); font-size: 20px; font-family: inherit; color: #1C1C1E; outline-color: #4A7A2C">
+<sc-if value="{{nameErr}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 14px; color: #C4291C">先取個名字（1–10 字）</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ideas}}" as="i" hint-placeholder-count="3">
+<button class="press" onClick="{{i.pick}}" style="height: 36px; padding: 0 14px; border-radius: 18px; border: 0; background: #EEF3E8; color: #3B6322; font-size: 14px; font-weight: 500">{{i.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 16px; margin-top: 6px; padding: 12px 16px; border-radius: 20px; background: rgba(255,255,255,0.6)">
+<dc-import name="Bag" look="{{pack}}" field-name="{{name}}" width="72" hint-size="72px,96px"></dc-import>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3C3C43">米袋上會印出這個名字。<br>下一步再選包裝的樣子。</p>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isPack}}" hint-placeholder-val="{{false}}">
+<div class="step" style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.4px">選米袋的樣子</h2>
+<p style="margin: 0; font-size: 15px; color: #6C6C70">收成後寄到家的，就是你選的這一袋。</p>
+<div class="hs" style="display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -22px; padding: 6px 22px 8px">
+<sc-for list="{{packs}}" as="k" hint-placeholder-count="3">
+<button class="press" onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="flex: none; width: 156px; scroll-snap-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 0 12px; border-radius: 24px; border: 2px solid {{k.ring}}; background: rgba(255,255,255,0.6); color: #1C1C1E; transition: border-color 200ms">
+<dc-import name="Bag" look="{{k.id}}" field-name="{{plate}}" width="104" hint-size="104px,139px"></dc-import>
+<span style="font-size: 15px; font-weight: 600">{{k.label}}</span>
+</button>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #6C6C70">米袋背面固定保留法定標示：品名、產地、重量、碾製日期、保存期限、廠商資料。</p>
+</div>
+</sc-if>
+
+<sc-if value="{{isSetup}}" hint-placeholder-val="{{false}}">
+<div class="step" style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.4px">讓田待在你身邊</h2>
+<p style="margin: 0; font-size: 15px; color: #6C6C70">不用打開 App，也看得到米罐。</p>
+<div style="display: flex; gap: 12px; align-items: center; justify-content: center; padding: 14px 0 6px; border-radius: 24px; background: linear-gradient(160deg, #DDE7D3, #C9D6E0)">
+<div style="width: 150px; height: 150px; border-radius: 26px; background: rgba(255,255,255,0.78); box-shadow: 0 6px 18px rgba(0,0,0,0.10); padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; justify-content: space-between; align-items: flex-start">
+<dc-import name="Jar" fill="0" width="40" uid="wj" hint-size="40px,52px"></dc-import>
+<span style="font-size: 11px; font-weight: 600; color: #4A7A2C">插秧前</span>
+</div>
+<div>
+<p style="margin: 0; font-size: 12px; font-weight: 600; color: #3C3C43">{{plate}}</p>
+<p style="margin: 2px 0 0; font-size: 22px; font-weight: 700; letter-spacing: -0.3px">還有 52 天</p>
+</div>
+</div>
+<div style="width: 108px; height: 132px; border-radius: 32px; background: #000000; border: 4px solid #2C2C2E; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #FFFFFF">
+<dc-import name="Jar" fill="0" width="30" dark="{{true}}" uid="wwj" hint-size="30px,39px"></dc-import>
+<span style="font-size: 12px; font-weight: 600">2/10 插秧</span>
+</div>
+</div>
+<div style="border-radius: 20px; background: rgba(255,255,255,0.6); overflow: hidden">
+<sc-for list="{{toggles}}" as="t" hint-placeholder-count="3">
+<button onClick="{{t.flip}}" role="switch" aria-checked="{{t.on}}" style="width: 100%; min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; border: 0; border-bottom: 0.5px solid #D8D8DC; background: transparent; color: #1C1C1E; text-align: left">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px">{{t.label}}</span><span style="font-size: 12px; color: #6C6C70">{{t.sub}}</span></span>
+<span style="width: 51px; height: 31px; flex: none; border-radius: 16px; background: {{t.track}}; position: relative; transition: background 220ms">
+<span style="position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.2); transform: translateX({{t.knob}}); transition: transform 260ms cubic-bezier(.2,.9,.3,1.2)"></span>
+</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+</div>
+<button class="press" onClick="{{next}}" style="flex: none; height: 56px; border: 0; border-radius: 28px; background: {{ctaBg}}; color: #FFFFFF; font-size: 17px; font-weight: 600; letter-spacing: 0.2px; box-shadow: 0 8px 20px rgba(0,0,0,0.12)">{{ctaLabel}}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isHome}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0">
+<div style="position: absolute; inset: 0">
+<dc-import name="Scene" stage="{{cur.stage}}" height="844" uid="homebg" hint-size="390px,844px"></dc-import>
+</div>
+
+<sc-if value="{{tabField}}" hint-placeholder-val="{{true}}">
+<div class="hs" style="position: absolute; inset: 0; overflow-y: auto">
+<div style="height: 470px; position: relative">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 260px; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.5))"></div>
+<div style="position: absolute; left: 22px; right: 22px; bottom: 50px; color: #FFFFFF">
+<p style="margin: 0; font-size: 14px; font-weight: 600; opacity: 0.92">{{cur.date}} · 第 {{cur.day}} 天 · [縣市、鄉鎮]</p>
+<h1 style="margin: 4px 0 0; font-size: 36px; font-weight: 800; letter-spacing: -0.6px">{{plate}}</h1>
+</div>
+</div>
+<div style="margin-top: -30px; position: relative; min-height: 600px; border-radius: 30px 30px 0 0; background: rgba(242,242,247,0.58); -webkit-backdrop-filter: blur(34px) saturate(190%); backdrop-filter: blur(34px) saturate(190%); box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.8); padding: 16px 16px 130px; display: flex; flex-direction: column; gap: 14px">
+
+<div style="border-radius: 26px; background: rgba(255,255,255,0.78); padding: 16px 18px; display: flex; align-items: center; gap: 16px">
+<button class="press" onClick="{{openJar}}" aria-label="打開米罐，已裝 {{jarKg}} 公斤" style="flex: none; border: 0; background: transparent; padding: 0">
+<dc-import name="Jar" fill="{{fill}}" width="76" uid="hj" hint-size="76px,99px"></dc-import>
+</button>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; color: #6C6C70">現在</span>
+<span style="font-size: 30px; font-weight: 800; letter-spacing: -0.5px">{{cur.title}}</span>
+<span style="font-size: 14px; color: #3C3C43">{{leftText}}</span>
+<span style="height: 6px; border-radius: 3px; background: #E5E5EA; overflow: hidden; margin-top: 4px"><span style="display: block; height: 100%; width: {{pctStr}}; background: #4A7A2C; border-radius: 3px; transition: width 900ms cubic-bezier(.2,.9,.25,1)"></span></span>
+</div>
+</div>
+
+<div style="display: flex; align-items: baseline; justify-content: space-between; padding: 6px 4px 0">
+<h2 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.3px">這一季</h2>
+<span style="font-size: 14px; color: #2C3A24">{{mNo}} / 9 個重要時刻</span>
+</div>
+<div class="hs" ref="{{stripRef}}" style="display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; margin: 0 -16px; padding: 0 16px 2px">
+<sc-for list="{{moments}}" as="mo" hint-placeholder-count="9">
+<button class="press" onClick="{{mo.pick}}" aria-current="{{mo.isCur}}" style="flex: none; width: 96px; scroll-snap-align: start; text-align: left; padding: 12px; border-radius: 20px; border: 2px solid {{mo.ring}}; background: {{mo.bg}}; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); color: {{mo.fg}}; display: flex; flex-direction: column; gap: 6px">
+<span style="width: 10px; height: 10px; border-radius: 5px; background: {{mo.dot}}"></span>
+<span style="font-size: 12px; opacity: 0.85">{{mo.date}}</span>
+<span style="font-size: 15px; font-weight: 600">{{mo.title}}</span>
+</button>
+</sc-for>
+</div>
+
+<div style="border-radius: 26px; background: rgba(255,255,255,0.78); padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="width: 44px; height: 44px; border-radius: 22px; background: #E9F0E2; color: #3B6322; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">農</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">[農家名字]</span><span style="font-size: 13px; color: #6C6C70">{{cur.date}} · 在田裡（示意，正式版為農家錄音）</span></span>
+</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; letter-spacing: 0.1px">{{cur.note}}</p>
+<div style="display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 8px; border-radius: 26px; background: #F2F2F7">
+<button class="press" onClick="{{togglePlay}}" aria-label="{{playLabel}}" style="width: 40px; height: 40px; flex: none; border-radius: 20px; border: 0; background: #4A7A2C; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{playing}}" hint-placeholder-val="{{false}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg></sc-if>
+<sc-if value="{{notPlaying}}" hint-placeholder-val="{{true}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path></svg></sc-if>
+</button>
+<span style="flex: 1; height: 28px; display: flex; align-items: center; gap: 3px" aria-hidden="true">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="26">
+<span class="bar {{waveCls}}" style="width: 3px; height: {{b.h}}; border-radius: 2px; background: {{barColor}}; transform-origin: center; animation-delay: {{b.d}}"></span>
+</sc-for>
+</span>
+<span style="font-size: 13px; color: #6C6C70; font-variant-numeric: tabular-nums">0:12</span>
+</div>
+<button class="press" onClick="{{cheer}}" style="height: 50px; border-radius: 25px; border: 0; background: {{cheerBg}}; color: {{cheerFg}}; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 250ms, color 250ms">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>
+{{cheerLabel}}
+</button>
+</div>
+
+<div style="border-radius: 26px; background: rgba(255,255,255,0.78); padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; color: #4A7A2C">一季一次，到田裡</span>
+<span style="font-size: 19px; font-weight: 700">插秧日 · 2/10（六）</span>
+<span style="font-size: 15px; line-height: 1.5; color: #3C3C43">開放 [N] 位認養人到田裡，跟農家一起插秧。</span>
+<button class="press" onClick="{{rsvp}}" style="align-self: flex-start; margin-top: 4px; height: 40px; padding: 0 18px; border-radius: 20px; border: 0; background: {{rsvpBg}}; color: {{rsvpFg}}; font-size: 15px; font-weight: 600">{{rsvpLabel}}</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{tabLog}}" hint-placeholder-val="{{false}}">
+<div class="hs" style="position: absolute; inset: 0; overflow-y: auto; padding: 64px 16px 130px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; background: rgba(242,242,247,0.62); -webkit-backdrop-filter: blur(40px) saturate(190%); backdrop-filter: blur(40px) saturate(190%)">
+<h1 style="margin: 0 4px; font-size: 34px; font-weight: 800; letter-spacing: -0.6px">田間日誌</h1>
+<p style="margin: -8px 4px 4px; font-size: 15px; color: #6C6C70">農家每次到田裡，都會留一段。</p>
+<sc-for list="{{logs}}" as="lg" hint-placeholder-count="3">
+<div style="border-radius: 24px; background: rgba(255,255,255,0.8); overflow: hidden; flex: none">
+<dc-import name="Scene" stage="{{lg.stage}}" height="150" uid="{{lg.uid}}" hint-size="100%,150px"></dc-import>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; color: #6C6C70">{{lg.date}} · 第 {{lg.day}} 天</span>
+<span style="font-size: 18px; font-weight: 700">{{lg.title}}</span>
+<span style="font-size: 15px; line-height: 1.5; color: #3C3C43">{{lg.note}}</span>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{tabRice}}" hint-placeholder-val="{{false}}">
+<div class="hs" style="position: absolute; inset: 0; overflow-y: auto; padding: 64px 16px 130px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; background: rgba(242,242,247,0.62); -webkit-backdrop-filter: blur(40px) saturate(190%); backdrop-filter: blur(40px) saturate(190%)">
+<h1 style="margin: 0 4px; font-size: 34px; font-weight: 800; letter-spacing: -0.6px">我的米</h1>
+<div style="border-radius: 26px; background: rgba(255,255,255,0.78); padding: 22px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<dc-import name="Bag" look="{{pack}}" field-name="{{plate}}" width="150" hint-size="150px,200px"></dc-import>
+<span style="font-size: 17px; font-weight: 600">{{packLabel}}</span>
+<button class="press" onClick="{{cyclePack}}" style="height: 40px; padding: 0 18px; border-radius: 20px; border: 0; background: #EEF3E8; color: #3B6322; font-size: 15px; font-weight: 600">換一種包裝</button>
+<span style="font-size: 13px; color: #6C6C70">收割前都可以改</span>
+</div>
+<h2 style="margin: 6px 4px 0; font-size: 21px; font-weight: 700">寄送</h2>
+<div style="border-radius: 22px; background: rgba(255,255,255,0.78); overflow: hidden">
+<sc-for list="{{ships}}" as="sh" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 0.5px solid #E5E5EA">
+<span style="width: 34px; height: 34px; border-radius: 17px; background: #F2F2F7; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #3C3C43">{{sh.n}}</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">{{sh.month}}</span><span style="font-size: 13px; color: #6C6C70">{{perShip}} 公斤 · 每次現碾</span></span>
+<span style="font-size: 13px; color: #6C6C70">等收成</span>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<button class="press" onClick="{{advance}}" aria-label="示範：跳到下一個重要時刻" style="position: absolute; top: 52px; right: 16px; height: 40px; padding: 0 14px 0 16px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.55); background: linear-gradient(140deg, rgba(255,255,255,0.34), rgba(255,255,255,0.10)); -webkit-backdrop-filter: blur(10px) saturate(210%) brightness(1.06); backdrop-filter: blur(10px) saturate(210%) brightness(1.06); box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,0.85), inset -1px -1px 0 rgba(255,255,255,0.30), inset 0 0 16px rgba(255,255,255,0.22), 0 10px 28px rgba(0,0,0,0.18); color: #1C1C1E; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px">示範 · {{advanceLabel}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+
+<nav aria-label="主選單" style="position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); width: 300px; height: 64px; border-radius: 32px; padding: 6px; box-sizing: border-box; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: linear-gradient(140deg, rgba(255,255,255,0.34), rgba(255,255,255,0.10)); -webkit-backdrop-filter: blur(10px) saturate(210%) brightness(1.06); backdrop-filter: blur(10px) saturate(210%) brightness(1.06); border: 1px solid rgba(255,255,255,0.55); box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,0.85), inset -1px -1px 0 rgba(255,255,255,0.30), inset 0 0 16px rgba(255,255,255,0.22), 0 10px 28px rgba(0,0,0,0.18)">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="3">
+<button class="press" onClick="{{tb.pick}}" aria-current="{{tb.on}}" style="border: 0; border-radius: 26px; background: {{tb.bg}}; color: {{tb.fg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 600; transition: background 220ms, color 220ms">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{tb.icon}}"></path></svg>
+{{tb.label}}
+</button>
+</sc-for>
+</nav>
+
+<sc-if value="{{banner}}" hint-placeholder-val="{{false}}">
+<div class="banner" role="status" style="position: absolute; top: 12px; left: 14px; right: 14px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 28px; background: rgba(255,255,255,0.42); -webkit-backdrop-filter: blur(16px) saturate(210%) brightness(1.05); backdrop-filter: blur(16px) saturate(210%) brightness(1.05); border: 1px solid rgba(255,255,255,0.55); box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,0.85), inset -1px -1px 0 rgba(255,255,255,0.30), inset 0 0 16px rgba(255,255,255,0.22), 0 10px 28px rgba(0,0,0,0.18); color: #1C1C1E">
+<span style="width: 38px; height: 38px; flex: none; border-radius: 19px; background: #4A7A2C; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"></path><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6z"></path><path d="M12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"></path></svg>
+</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700">{{bannerTitle}}</span><span style="font-size: 13px; color: #3C3C43">{{bannerSub}}</span></span>
+</div>
+</sc-if>
+
+<sc-if value="{{sheetJar}}" hint-placeholder-val="{{false}}">
+<button onClick="{{closeSheet}}" aria-label="關閉米罐" style="position: absolute; inset: 0; border: 0; background: rgba(0,0,0,0.12); padding: 0"></button>
+<div class="sheet" role="dialog" aria-label="米罐" style="position: absolute; left: 8px; right: 8px; bottom: 8px; border-radius: 40px; background: rgba(255,255,255,0.66); -webkit-backdrop-filter: blur(30px) saturate(190%); backdrop-filter: blur(30px) saturate(190%); border: 1px solid rgba(255,255,255,0.7); box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,0.9), 0 -10px 40px rgba(0,0,0,0.18); padding: 10px 24px 28px; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<span style="width: 38px; height: 5px; border-radius: 3px; background: #D1D1D6"></span>
+<dc-import name="Jar" fill="{{fill}}" width="140" uid="sj" hint-size="140px,182px"></dc-import>
+<span style="font-size: 30px; font-weight: 800; letter-spacing: -0.5px">{{jarKg}} / {{amount}} 公斤</span>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3C3C43; text-align: center">米罐跟著田一起長大。<br>收割那天裝滿，新米分 4 次現碾寄出。</p>
+<div style="align-self: stretch; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 4px">
+<div style="padding: 12px; border-radius: 18px; background: rgba(118,118,128,0.12); text-align: center"><div style="font-size: 20px; font-weight: 700">{{cur.day}}</div><div style="font-size: 12px; color: #6C6C70">已經過的天數</div></div>
+<div style="padding: 12px; border-radius: 18px; background: rgba(118,118,128,0.12); text-align: center"><div style="font-size: 20px; font-weight: 700">{{left}}</div><div style="font-size: 12px; color: #6C6C70">距離收割</div></div>
+<div style="padding: 12px; border-radius: 18px; background: rgba(118,118,128,0.12); text-align: center"><div style="font-size: 20px; font-weight: 700">{{mNo}}/9</div><div style="font-size: 12px; color: #6C6C70">重要時刻</div></div>
+</div>
+<button class="press" onClick="{{closeSheet}}" style="align-self: stretch; height: 52px; margin-top: 6px; border: 0; border-radius: 26px; background: rgba(118,118,128,0.14); color: #1C1C1E; font-size: 16px; font-weight: 600">好</button>
+</div>
+</sc-if>
+
+</div>
+</sc-if>
+
+<sc-if value="{{isEnd}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; background: #F4EFE6">
+
+<sc-if value="{{endUnbox}}" hint-placeholder-val="{{true}}">
+<div style="position: absolute; inset: 0; padding: 90px 24px 34px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<span style="font-size: 14px; font-weight: 600; color: #8A6A44">第 1 次寄送 · 7 月</span>
+<h1 style="margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.5px">{{plate}}的新米到了</h1>
+<div class="drop" style="margin-top: 24px; filter: drop-shadow(0 18px 24px rgba(80,60,30,0.25))">
+<dc-import name="Bag" look="{{pack}}" field-name="{{plate}}" width="200" hint-size="200px,267px"></dc-import>
+</div>
+<p style="margin: 8px 0 0; font-size: 15px; color: #5E5446">{{perShip}} 公斤 · 碾製日 [日期] · 你選的「{{packLabel}}」</p>
+<button class="press" onClick="{{toRecap}}" style="margin-top: auto; align-self: stretch; height: 56px; border: 0; border-radius: 28px; background: #4A7A2C; color: #FFFFFF; font-size: 17px; font-weight: 600">看這一季的回顧</button>
+</div>
+</sc-if>
+
+<sc-if value="{{endRecap}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; padding: 64px 0 30px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="padding: 0 22px">
+<h1 style="margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -0.6px">一季回顧</h1>
+<p style="margin: 4px 0 0; font-size: 15px; color: #5E5446">2/10 插秧 → 6/30 收割 · 140 天 · 往左滑</p>
+</div>
+<div class="hs" style="flex: 1; min-height: 0; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 22px">
+<sc-for list="{{recap}}" as="rc" hint-placeholder-count="3">
+<div style="flex: none; width: 300px; height: 100%; max-height: 470px; scroll-snap-align: center; border-radius: 30px; overflow: hidden; position: relative">
+<dc-import name="Scene" stage="{{rc.stage}}" height="470" uid="{{rc.uid}}" hint-size="300px,470px"></dc-import>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 180px; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.55))"></div>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 22px; color: #FFFFFF; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 600; opacity: 0.9">{{rc.date}} · 第 {{rc.day}} 天</span>
+<span style="font-size: 26px; font-weight: 800">{{rc.title}}</span>
+</div>
+</div>
+</sc-for>
+<div style="flex: none; width: 300px; height: 100%; max-height: 470px; scroll-snap-align: center; border-radius: 30px; background: #FFFFFF; padding: 28px 24px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center">
+<span style="font-size: 13px; font-weight: 600; color: #8A6A44; letter-spacing: 1px">收成證書</span>
+<dc-import name="Jar" fill="1" width="96" uid="cj" hint-size="96px,125px"></dc-import>
+<span style="font-size: 26px; font-weight: 800">{{plate}}</span>
+<span style="font-size: 15px; line-height: 1.55; color: #3C3C43">與 [農家名字] 一起<br>種完 2027 一期作</span>
+<span style="font-size: 13px; color: #6C6C70">{{amount}} 公斤 · 140 天 · 9 個重要時刻</span>
+</div>
+</div>
+<div style="padding: 0 22px; display: flex; flex-direction: column; gap: 10px">
+<button class="press" onClick="{{renew}}" style="height: 56px; border: 0; border-radius: 28px; background: #4A7A2C; color: #FFFFFF; font-size: 17px; font-weight: 600">續認下一季（二期）</button>
+<button class="press" onClick="{{gift}}" style="height: 52px; border: 0; border-radius: 26px; background: rgba(255,255,255,0.78); color: #1C1C1E; font-size: 16px; font-weight: 600">送一塊田給朋友</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{endGift}}" hint-placeholder-val="{{false}}">
+<button onClick="{{toRecap}}" aria-label="關閉" style="position: absolute; inset: 0; border: 0; background: rgba(0,0,0,0.12); padding: 0"></button>
+<div class="sheet" role="dialog" aria-label="送一塊田" style="position: absolute; left: 8px; right: 8px; bottom: 8px; border-radius: 40px; background: rgba(255,255,255,0.66); -webkit-backdrop-filter: blur(30px) saturate(190%); backdrop-filter: blur(30px) saturate(190%); border: 1px solid rgba(255,255,255,0.7); box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,0.9), 0 -10px 40px rgba(0,0,0,0.18); padding: 10px 22px 26px; display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: center; width: 38px; height: 5px; border-radius: 3px; background: #D1D1D6"></span>
+<h2 style="margin: 0; font-size: 24px; font-weight: 800">送一塊田給朋友</h2>
+<div style="border-radius: 24px; overflow: hidden; position: relative">
+<dc-import name="Scene" stage="transplant" height="160" uid="gift" hint-size="100%,160px"></dc-import>
+<span style="position: absolute; left: 16px; bottom: 14px; padding: 6px 12px; border-radius: 14px; background: rgba(255,255,255,0.8); font-size: 14px; font-weight: 600">二期 · 7 月插秧</span>
+</div>
+<label for="giftmsg" style="font-size: 13px; font-weight: 600; color: #3C3C43">寫一句話給朋友</label>
+<input id="giftmsg" placeholder="[寫一句話]" style="height: 50px; padding: 0 16px; border-radius: 16px; border: 0; background: #F2F2F7; font-size: 17px; font-family: inherit">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<button class="press" style="height: 76px; border: 0; border-radius: 20px; background: #F2F2F7; color: #1C1C1E; font-size: 14px; font-weight: 600">訊息</button>
+<button class="press" style="height: 76px; border: 0; border-radius: 20px; background: #F2F2F7; color: #1C1C1E; font-size: 14px; font-weight: 600">LINE</button>
+<button class="press" style="height: 76px; border: 0; border-radius: 20px; background: #F2F2F7; color: #1C1C1E; font-size: 14px; font-weight: 600">複製連結</button>
+</div>
+<p style="margin: 0; font-size: 13px; color: #6C6C70">朋友打開後，會從禮物卡開始（流程 C）。</p>
+</div>
+</sc-if>
+
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"entry":{"editor":"enum","options":["A","B","C"],"default":"A"},"startPhase":{"editor":"enum","options":["adopt","home","end"],"default":"adopt"},"startM":{"editor":"int","min":0,"max":8,"default":4},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const gift = props.entry === 'C';
+    const ph = props.startPhase || 'adopt';
+    this.state = {
+      phase: ph, step: gift ? 'name' : 'plan', plan: 'family', pack: 'kraft',
+      name: ph === 'adopt' ? '' : '小禾家的田', nameErr: false,
+      m: ph === 'home' ? (props.startM ?? 4) : 0, tab: 'field', sheet: null,
+      banner: null, playing: false, cheered: false, rsvp: false,
+      tg: { widget: true, watch: true, notify: true }, endView: 'unbox'
+    };
+  }
+  componentDidMount() { this.scrollStrip(); }
+  componentDidUpdate() {
+    const k = this.state.m + '|' + this.state.tab + '|' + this.state.phase;
+    if (k !== this._sk) { this._sk = k; this.scrollStrip(); }
+  }
+  scrollStrip() {
+    const el = this._strip; if (!el) return;
+    const x = Math.max(0, this.state.m * 106 - 110);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try { el.scrollTo({ left: x, behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { el.scrollLeft = x; }
+  }
+  componentWillUnmount() { clearTimeout(this._bt); clearTimeout(this._pt); }
+  showBanner(title, sub) {
+    clearTimeout(this._bt);
+    this.setState({ banner: { title, sub } });
+    this._bt = setTimeout(() => this.setState({ banner: null }), 2800);
+  }
+  renderVals() {
+    const s = this.state;
+    const ACC = '#4A7A2C';
+    const gift = this.props.entry === 'C';
+    const steps = gift ? ['name', 'pack', 'setup'] : ['plan', 'name', 'pack', 'setup'];
+    const idx = Math.max(0, steps.indexOf(s.step));
+    const M = [
+      { day: 0, date: '2/10', title: '插秧', stage: 'transplant', note: '今天插秧。水放得淺淺的，秧苗才站得住。' },
+      { day: 7, date: '2/17', title: '轉綠扎根', stage: 'establish', note: '秧苗從黃轉綠，代表根已經抓住土了。' },
+      { day: 25, date: '3/7', title: '分蘗', stage: 'tiller', note: '一株開始分出好幾枝，田一天比一天綠。' },
+      { day: 55, date: '4/6', title: '幼穗形成', stage: 'boot', note: '穗在莖裡面成形了，這段時間最怕缺水。' },
+      { day: 75, date: '4/26', title: '抽穗開花', stage: 'heading', note: '稻花開了，一朵只開一兩個小時，要早上來看。' },
+      { day: 90, date: '5/11', title: '梅雨顧水', stage: 'heading', note: '雨下得多，要把水路顧好，不讓稻子倒伏。' },
+      { day: 100, date: '5/21', title: '乳熟', stage: 'milk', note: '穀粒裡還是白色的漿，一天一天變硬。' },
+      { day: 120, date: '6/10', title: '轉金黃', stage: 'golden', note: '整片田變成金色了，再等兩三個禮拜。' },
+      { day: 140, date: '6/30', title: '收割', stage: 'harvested', note: '收割完成，送去烘乾，接下來就是你的新米。' }
+    ];
+    const last = M.length - 1;
+    const m = Math.min(Math.max(s.m, 0), last);
+    const cur = M[m];
+    const amount = s.plan === 'single' ? 42 : 170;
+    const fill = m / last;
+    const PACKS = [{ id: 'kraft', label: '牛皮紙' }, { id: 'stamp', label: '田名印章' }, { id: 'season', label: '節氣插畫' }];
+    const pk = PACKS.find((p) => p.id === s.pack) || PACKS[0];
+    const plate = s.name.trim() || '你的田';
+    const left = 140 - cur.day;
+    const TABS = [
+      { id: 'field', label: '我的田', icon: 'M12 21V11 M12 11c0-4 3-6 7-6 0 4-3 6-7 6z M12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z' },
+      { id: 'log', label: '日誌', icon: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6' },
+      { id: 'rice', label: '我的米', icon: 'M6 8h12l-1 12H7z M9 8V6a3 3 0 0 1 6 0v2' }
+    ];
+    const TG = [
+      { id: 'widget', label: '桌面小工具', sub: '米罐和倒數天數' },
+      { id: 'watch', label: 'Apple Watch 錶面', sub: '抬手就看得到' },
+      { id: 'notify', label: '重要時刻通知', sub: '一季約 9 次，不會更多' }
+    ];
+    const BARS = [6, 10, 16, 12, 20, 26, 18, 12, 22, 28, 20, 14, 10, 16, 24, 18, 12, 8, 14, 20, 16, 10, 8, 12, 9, 6];
+    return {
+      stripRef: (el) => { this._strip = el; },
+      isAdopt: s.phase === 'adopt', isHome: s.phase === 'home', isEnd: s.phase === 'end',
+      adoptStage: s.step === 'setup' ? 'transplant' : 'fallow',
+      segs: steps.map((x, i) => ({ bg: i <= idx ? ACC : 'rgba(60,60,67,0.22)' })),
+      canBack: idx > 0, back: () => this.setState({ step: steps[idx - 1] }),
+      isPlan: s.step === 'plan', isName: s.step === 'name', isPack: s.step === 'pack', isSetup: s.step === 'setup',
+      plans: [['single', '一人份', '一年約 42 公斤'], ['family', '一家一年份', '一年約 170 公斤（4 口）']].map(([id, title, sub]) => {
+        const on = s.plan === id;
+        return { title, sub, on: on ? 'true' : 'false', ring: on ? ACC : '#E5E5EA', bg: on ? 'rgba(246,250,242,0.9)' : 'rgba(255,255,255,0.6)', dot: on ? ACC : 'transparent', dotRing: on ? ACC : '#C7C7CC', pick: () => this.setState({ plan: id }) };
+      }),
+      name: s.name, nameErr: s.nameErr, plate, pack: s.pack, packLabel: pk.label,
+      onName: (e) => this.setState({ name: e.target.value.slice(0, 10), nameErr: false }),
+      ideas: ['小禾家的田', '週末的米', '阿嬤的稻'].map((x) => ({ label: x, pick: () => this.setState({ name: x, nameErr: false }) })),
+      packs: PACKS.map((p) => ({ id: p.id, label: p.label, on: s.pack === p.id ? 'true' : 'false', ring: s.pack === p.id ? ACC : 'transparent', pick: () => this.setState({ pack: p.id }) })),
+      toggles: TG.map((t) => {
+        const on = !!s.tg[t.id];
+        return { label: t.label, sub: t.sub, on: on ? 'true' : 'false', track: on ? '#34C759' : '#E5E5EA', knob: on ? '20px' : '0px', flip: () => this.setState({ tg: { ...s.tg, [t.id]: !on } }) };
+      }),
+      ctaBg: s.step === 'setup' && !gift ? '#000000' : ACC,
+      ctaLabel: s.step === 'setup' ? (gift ? '完成，開始等插秧' : '用 Apple Pay 認養（示範）') : '繼續',
+      next: () => {
+        if (s.step === 'name' && !s.name.trim()) { this.setState({ nameErr: true }); return; }
+        if (idx < steps.length - 1) { this.setState({ step: steps[idx + 1] }); return; }
+        this.setState({ phase: 'home', m: 0, tab: 'field' });
+        this.showBanner('認養完成', plate + ' · 2/10 插秧日見');
+      },
+      tabField: s.tab === 'field', tabLog: s.tab === 'log', tabRice: s.tab === 'rice',
+      tabs: TABS.map((t) => ({ label: t.label, icon: t.icon, on: s.tab === t.id ? 'page' : 'false', bg: s.tab === t.id ? 'rgba(74,122,44,0.14)' : 'transparent', fg: s.tab === t.id ? '#3B6322' : '#3C3C43', pick: () => this.setState({ tab: t.id }) })),
+      cur, mNo: m + 1, fill: fill, pctStr: (fill * 100).toFixed(0) + '%', left, amount,
+      leftText: left > 0 ? '距離收割還有 ' + left + ' 天' : '今天收割',
+      jarKg: Math.round(amount * fill),
+      moments: M.map((x, i) => {
+        const past = i < m, now = i === m;
+        return { date: x.date, title: x.title, isCur: now ? 'step' : 'false', ring: now ? ACC : 'transparent', bg: now ? 'rgba(255,255,255,0.9)' : past ? 'rgba(255,255,255,0.72)' : 'rgba(255,255,255,0.4)', fg: past || now ? "#1C1C1E" : "#3C3C43", dot: past || now ? ACC : '#C7C7CC', pick: () => this.setState({ m: i, playing: false, cheered: false }) };
+      }),
+      playing: s.playing, notPlaying: !s.playing, playLabel: s.playing ? '暫停農家的話' : '播放農家的話',
+      togglePlay: () => {
+        clearTimeout(this._pt);
+        if (s.playing) { this.setState({ playing: false }); return; }
+        this.setState({ playing: true });
+        this._pt = setTimeout(() => this.setState({ playing: false }), 4000);
+      },
+      bars: BARS.map((h, i) => ({ h: h + 'px', d: ((i % 7) * -0.13).toFixed(2) + 's' })),
+      waveCls: s.playing ? 'on' : '', barColor: s.playing ? ACC : '#AEAEB2',
+      cheer: () => this.setState({ cheered: true }),
+      cheerLabel: s.cheered ? '已送出，農家看到會回你' : '替農家加油',
+      cheerBg: s.cheered ? '#EEF3E8' : ACC, cheerFg: s.cheered ? '#3B6322' : '#FFFFFF',
+      rsvp: () => this.setState({ rsvp: !s.rsvp }),
+      rsvpLabel: s.rsvp ? '已登記，名額確認後通知你' : '我有興趣（示範）',
+      rsvpBg: s.rsvp ? '#EEF3E8' : '#1C1C1E', rsvpFg: s.rsvp ? '#3B6322' : '#FFFFFF',
+      logs: M.slice(0, m + 1).reverse().map((x, i) => ({ ...x, uid: 'log' + i })),
+      ships: [['1', '7 月'], ['2', '10 月'], ['3', '1 月'], ['4', '4 月']].map(([n, month]) => ({ n, month: '第 ' + n + ' 次 · ' + month })),
+      perShip: (amount / 4).toFixed(1),
+      cyclePack: () => { const i = PACKS.findIndex((p) => p.id === s.pack); this.setState({ pack: PACKS[(i + 1) % PACKS.length].id }); },
+      advanceLabel: m < last ? '下一個時刻' : '前往收成',
+      advance: () => {
+        if (m < last) {
+          const nx = M[m + 1];
+          this.setState({ m: m + 1, playing: false, cheered: false, tab: 'field', sheet: null });
+          this.showBanner(nx.title, plate + ' · 第 ' + nx.day + ' 天');
+        } else {
+          this.setState({ phase: 'end', endView: 'unbox', banner: null });
+        }
+      },
+      banner: !!s.banner, bannerTitle: s.banner ? s.banner.title : '', bannerSub: s.banner ? s.banner.sub : '',
+      sheetJar: s.sheet === 'jar', openJar: () => this.setState({ sheet: 'jar' }), closeSheet: () => this.setState({ sheet: null }),
+      endUnbox: s.endView === 'unbox', endRecap: s.endView === 'recap' || s.endView === 'gift', endGift: s.endView === 'gift',
+      recap: M.map((x, i) => ({ ...x, uid: 'rc' + i })),
+      toRecap: () => this.setState({ endView: 'recap' }), gift: () => this.setState({ endView: 'gift' }),
+      renew: () => this.setState({ phase: 'adopt', step: gift ? 'name' : 'plan', m: 0, endView: 'unbox' })
+    };
+  }
+}
+</script>
+</body>
+</html>

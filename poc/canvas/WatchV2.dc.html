@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>Apple Watch：米罐</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 396px; height: 484px; box-sizing: border-box; padding: 16px; background: #FFFFFF; color: #1C1C1E; font-family: -apple-system, 'PingFang TC', 'Noto Sans TC', Arial, sans-serif; display: flex; flex-direction: column; gap: 12px">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button onClick="{{t.pick}}" style="min-height: 36px; border-radius: 18px; border: 1px solid #C7C7CC; background: {{t.bg}}; color: {{t.fg}}; font-size: 13px">{{t.label}}</button>
+</sc-for>
+</div>
+<div style="flex: 1; border-radius: 48px; background: #000000; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; box-sizing: border-box">
+
+<sc-if value="{{isFace}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px">
+<p style="margin: 0; font-size: 44px; font-weight: 600">10:09</p>
+<div style="display: flex; align-items: center; gap: 10px">
+<div style="width: 34px; height: 46px; border: 2px solid #FFFFFF; border-radius: 6px 6px 10px 10px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden"><div style="height: 54%; background: #AEAEB2"></div></div>
+<p style="margin: 0; font-size: 16px">抽穗開花 · 第 75 天</p>
+</div>
+<p style="margin: 0; font-size: 12px; color: #AEAEB2">錶面複雜功能：米罐 54%</p>
+</div>
+</sc-if>
+
+<sc-if value="{{isStack}}" hint-placeholder-val="{{false}}">
+<div style="align-self: stretch; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 12px; color: #AEAEB2">智慧型堆疊</p>
+<div style="padding: 14px; border-radius: 22px; background: #2C2C2E; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 15px; font-weight: 600">小禾家的田</p>
+<p style="margin: 0; font-size: 14px">距離收割還有 65 天</p>
+<div style="height: 6px; border-radius: 3px; background: #48484A; overflow: hidden"><div style="width: 54%; height: 100%; background: #FFFFFF"></div></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isMoment}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<p style="margin: 0; font-size: 12px; color: #AEAEB2">輕敲手腕一下</p>
+<p style="margin: 0; font-size: 20px; font-weight: 700">稻花開了</p>
+<p style="margin: 0; font-size: 14px; color: #D1D1D6">只開一兩個小時。</p>
+<button onClick="{{cheer}}" style="min-height: 40px; padding: 0 18px; border: 0; border-radius: 20px; background: #FFFFFF; color: #000000; font-size: 15px">{{cheerLabel}}</button>
+</div>
+</sc-if>
+
+</div>
+<p style="margin: 0; font-size: 12px; color: #6C6C70">不做步數換成長、不做每日打卡。Watch 只負責「不忘記」和「重要時刻」。</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":396,"height":484}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { view: 'face', cheered: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const T = [['face', '錶面'], ['stack', '堆疊'], ['moment', '重要時刻']];
+    return {
+      tabs: T.map(([id, label]) => ({ label, bg: s.view === id ? '#1C1C1E' : '#FFFFFF', fg: s.view === id ? '#FFFFFF' : '#1C1C1E', pick: () => this.setState({ view: id, cheered: false }) })),
+      isFace: s.view === 'face', isStack: s.view === 'stack', isMoment: s.view === 'moment',
+      cheerLabel: s.cheered ? '已替農家加油' : '替農家加油',
+      cheer: () => this.setState({ cheered: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

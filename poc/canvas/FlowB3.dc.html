@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>流程 B：先試養再決定（v3）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.press{transition:transform 160ms cubic-bezier(.2,.8,.2,1)}
+.press:active{transform:scale(.96)}
+.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
+@keyframes sheetIn{from{transform:translateY(110%)}}
+@keyframes bannerIn{from{transform:translateY(-24px) scale(.92);opacity:0}}
+@keyframes dropIn{from{transform:translateY(-70px) rotate(-6deg);opacity:0}}
+@keyframes fadeUp{from{transform:translateY(14px);opacity:0}}
+@keyframes wave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.sheet{animation:sheetIn 480ms cubic-bezier(.2,.9,.25,1)}
+.banner{animation:bannerIn 520ms cubic-bezier(.2,.9,.25,1.15)}
+.drop{animation:dropIn 760ms cubic-bezier(.2,.9,.3,1.2)}
+.step{animation:fadeUp 380ms cubic-bezier(.2,.8,.2,1)}
+.bar.on{animation:wave 900ms ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.sheet,.banner,.drop,.step,.bar.on{animation:none}.press:active{transform:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F2F2F7; color: #1C1C1E; font-family: -apple-system, 'SF Pro Text', 'PingFang TC', 'Noto Sans TC', sans-serif; -webkit-font-smoothing: antialiased">
+
+<sc-if value="{{isIntro}}" hint-placeholder-val="{{true}}">
+<div style="position: absolute; inset: 0">
+<dc-import name="Scene" stage="heading" height="844" uid="b1" hint-size="390px,844px"></dc-import>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 600px; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.38) 35%, rgba(0,0,0,0.74))"></div>
+<div class="step" style="position: absolute; left: 22px; right: 22px; bottom: 34px; display: flex; flex-direction: column; gap: 12px; color: #FFFFFF">
+<span style="font-size: 14px; font-weight: 600; opacity: 0.92">先試試看 · 免費</span>
+<h1 style="margin: 0; font-size: 36px; line-height: 1.15; font-weight: 800; letter-spacing: -0.6px">用 7 天，<br>陪上一季走一遍</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; opacity: 0.94">每天早上 8 點解鎖一個階段，米罐跟著裝滿。第 7 天收割，再決定要不要認養。</p>
+<button class="press" onClick="{{start}}" style="margin-top: 10px; height: 56px; border: 0; border-radius: 28px; background: rgba(255,255,255,0.94); color: #1C1C1E; font-size: 17px; font-weight: 600">開始 7 天試養</button>
+<span style="text-align: center; font-size: 13px; opacity: 0.85">不用註冊，也不用付款</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isTrial}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column">
+<div style="height: 470px; flex: none; position: relative">
+<dc-import name="Scene" stage="{{st.stage}}" height="470" uid="b2" hint-size="390px,470px"></dc-import>
+<sc-if value="{{showBanner}}" hint-placeholder-val="{{true}}">
+<div class="banner" role="status" style="position: absolute; top: 12px; left: 14px; right: 14px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 28px; background: rgba(255,255,255,0.42); -webkit-backdrop-filter: blur(16px) saturate(210%) brightness(1.05); backdrop-filter: blur(16px) saturate(210%) brightness(1.05); border: 1px solid rgba(255,255,255,0.55); box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,0.85), inset -1px -1px 0 rgba(255,255,255,0.30), inset 0 0 16px rgba(255,255,255,0.22), 0 10px 28px rgba(0,0,0,0.18); color: #1C1C1E">
+<span style="width: 38px; height: 38px; flex: none; border-radius: 19px; background: #4A7A2C; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"></path><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6z"></path><path d="M12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"></path></svg>
+</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700">試養第 {{day}} 天：{{st.title}}</span><span style="font-size: 13px; color: #3C3C43">早上 8:00 · 新的一格解鎖了</span></span>
+</div>
+</sc-if>
+</div>
+<div class="step" style="flex: 1; min-height: 0; margin-top: -30px; position: relative; border-radius: 30px 30px 0 0; background: #FFFFFF; padding: 22px 22px 30px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 16px">
+<dc-import name="Jar" fill="{{fill}}" width="70" uid="bj" hint-size="70px,91px"></dc-import>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; color: #6C6C70">試養第 {{day}} / 7 天 · 上一季</span>
+<span style="font-size: 30px; font-weight: 800; letter-spacing: -0.5px">{{st.title}}</span>
+<span style="font-size: 14px; color: #3C3C43">實際是插秧後第 {{st.real}} 天</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px" aria-hidden="true">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="7">
+<span style="height: 6px; border-radius: 3px; background: {{d.bg}}; transition: background 300ms"></span>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.55">{{st.note}}</p>
+<button class="press" onClick="{{nextDay}}" style="margin-top: auto; height: 56px; border: 0; border-radius: 28px; background: {{ctaBg}}; color: {{ctaFg}}; font-size: 17px; font-weight: 600">{{nextLabel}}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isDecide}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0">
+<dc-import name="Scene" stage="golden" height="844" uid="b3" hint-size="390px,844px"></dc-import>
+<div class="sheet" style="position: absolute; left: 8px; right: 8px; bottom: 8px; border-radius: 40px; background: rgba(255,255,255,0.66); -webkit-backdrop-filter: blur(30px) saturate(190%); backdrop-filter: blur(30px) saturate(190%); border: 1px solid rgba(255,255,255,0.7); box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,0.9), 0 -10px 40px rgba(0,0,0,0.18); padding: 22px 24px 26px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<dc-import name="Jar" fill="1" width="86" uid="bjf" hint-size="86px,112px"></dc-import>
+<h2 style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.4px">上一季，就長這樣</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3C3C43">下一季 2/10 插秧。這次是真的田，<br>收成後新米會寄到你家。</p>
+<button class="press" onClick="{{toCore}}" style="align-self: stretch; margin-top: 6px; height: 56px; border: 0; border-radius: 28px; background: #4A7A2C; color: #FFFFFF; font-size: 17px; font-weight: 600">認養下一季</button>
+<button class="press" onClick="{{remindMe}}" style="align-self: stretch; height: 50px; border: 0; border-radius: 25px; background: #F2F2F7; color: #1C1C1E; font-size: 16px; font-weight: 600">{{remindLabel}}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isCore}}" hint-placeholder-val="{{false}}">
+<dc-import name="CoreV3" entry="B" hint-size="390px,844px"></dc-import>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { phase: 'intro', day: 1, banner: true, remind: false };
+  }
+  componentWillUnmount() { clearTimeout(this._bt); }
+  flashBanner() {
+    clearTimeout(this._bt);
+    this.setState({ banner: false });
+    this._bt = setTimeout(() => this.setState({ banner: true }), 40);
+  }
+  renderVals() {
+    const s = this.state;
+    const D = [
+      ['插秧', 0, 'transplant', '今天插秧。水放得淺淺的，秧苗才站得住。'],
+      ['轉綠扎根', 7, 'establish', '秧苗從黃轉綠，根抓住土了。'],
+      ['分蘗', 25, 'tiller', '一株分出好幾枝，田一天比一天綠。'],
+      ['抽穗開花', 75, 'heading', '稻花一朵只開一兩個小時，要早上來看。'],
+      ['乳熟', 100, 'milk', '穀粒裡還是白色的漿，一天一天變硬。'],
+      ['轉金黃', 120, 'golden', '整片田變成金色了，再等兩三個禮拜。'],
+      ['收割', 140, 'harvested', '收割完成。下一季，就是你的田。']
+    ];
+    const d = D[s.day - 1];
+    return {
+      isIntro: s.phase === 'intro', isTrial: s.phase === 'trial', isDecide: s.phase === 'decide', isCore: s.phase === 'core',
+      start: () => { this.setState({ phase: 'trial', day: 1 }); this.flashBanner(); },
+      day: s.day, st: { title: d[0], real: d[1], stage: d[2], note: d[3] },
+      fill: ((s.day - 1) / 6).toFixed(2), showBanner: s.banner,
+      dots: D.map((_, i) => ({ bg: i < s.day ? '#4A7A2C' : '#E5E5EA' })),
+      nextLabel: s.day < 7 ? '快轉到明天早上（示範）' : '看收成',
+      ctaBg: s.day < 7 ? '#F2F2F7' : '#4A7A2C', ctaFg: s.day < 7 ? '#1C1C1E' : '#FFFFFF',
+      nextDay: () => {
+        if (s.day < 7) { this.setState({ day: s.day + 1 }); this.flashBanner(); }
+        else this.setState({ phase: 'decide' });
+      },
+      toCore: () => this.setState({ phase: 'core' }),
+      remindMe: () => this.setState({ remind: true }),
+      remindLabel: s.remind ? '好，2/9 晚上提醒你一次' : '先不要，插秧前提醒我'
+    };
+  }
+}
+</script>
+</body>
+</html>

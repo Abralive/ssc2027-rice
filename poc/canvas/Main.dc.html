@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>稻米認養 App POC</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7A5A14}a:hover{color:#5A420E}
+button{font-family:inherit;cursor:pointer}
+input[type=range]{accent-color:#B8892A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F3E8; color: #1E2A1F; font-family: 'Noto Sans TC', Arial, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<sc-if value="{{isIntro}}" hint-placeholder-val="{{true}}">
+<div style="flex: 1; display: flex; flex-direction: column">
+<div style="height: 400px; background: #6B675A; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; box-sizing: border-box">
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 160px; background: #C9D3CC"></div>
+<div style="position: absolute; left: 0; right: 0; top: 160px; height: 2px; background: #57534A"></div>
+<div style="position: absolute; left: 40px; top: 230px; width: 3px; height: 18px; background: #9AA57E; transform: rotate(-12deg)"></div>
+<div style="position: absolute; left: 120px; top: 280px; width: 3px; height: 22px; background: #9AA57E; transform: rotate(10deg)"></div>
+<div style="position: absolute; left: 250px; top: 250px; width: 3px; height: 16px; background: #9AA57E; transform: rotate(-6deg)"></div>
+<div style="position: absolute; left: 320px; top: 300px; width: 3px; height: 20px; background: #9AA57E; transform: rotate(14deg)"></div>
+<p style="position: relative; margin: 0 0 12px; font-size: 15px; color: #F7F3E8">「[一句農家錄音的逐字稿]」</p>
+<button aria-label="播放農家錄音" style="position: relative; align-self: flex-start; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #F7F3E8; background: transparent; color: #F7F3E8; font-size: 15px">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="none" stroke="#F7F3E8" stroke-width="1.5" stroke-linejoin="round"/></svg>聽農家說</button>
+</div>
+<div style="flex: 1; padding: 28px 24px 32px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #7A5A14">這塊田，等人來種</p>
+<h1 style="margin: 0; font-family: 'Noto Serif TC', Georgia, serif; font-size: 30px; line-height: 1.3">認養一塊田，<br>吃一整年自己的米</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4F5B4C">從插秧到收成，在手機和 Apple Watch 上看見你的稻子長大，收成後把現碾新米寄到家。</p>
+<button onClick="{{goFarm}}" style="margin-top: auto; min-height: 52px; border: 0; border-radius: 14px; background: #1E2A1F; color: #F7F3E8; font-size: 17px; font-weight: 700">認識這塊田</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isFarm}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1; display: flex; flex-direction: column; overflow-y: auto">
+<div style="padding: 12px 12px 0">
+<button onClick="{{goIntro}}" aria-label="返回" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="#1E2A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<div style="padding: 0 24px 32px; display: flex; flex-direction: column; gap: 16px">
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #DCD3BD; border-radius: 16px; display: flex; align-items: center; justify-content: center; color: #4F5B4C; font-size: 14px">田地照片</div>
+<h1 style="margin: 0; font-family: 'Noto Serif TC', Georgia, serif; font-size: 26px">[農家名字]的田</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4F5B4C">[農家的故事：這塊田的歷史、種田多久、為什麼加入認養]</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #EDE6D3; border-radius: 12px; padding: 12px"><p style="margin: 0; font-size: 12px; color: #4F5B4C">地點</p><p style="margin: 4px 0 0; font-size: 15px; font-weight: 700">[縣市、鄉鎮]</p></div>
+<div style="background: #EDE6D3; border-radius: 12px; padding: 12px"><p style="margin: 0; font-size: 12px; color: #4F5B4C">品種</p><p style="margin: 4px 0 0; font-size: 15px; font-weight: 700">[品種]</p></div>
+<div style="background: #EDE6D3; border-radius: 12px; padding: 12px"><p style="margin: 0; font-size: 12px; color: #4F5B4C">種植方式</p><p style="margin: 4px 0 0; font-size: 15px; font-weight: 700">[慣行／友善／有機]</p></div>
+<div style="background: #EDE6D3; border-radius: 12px; padding: 12px"><p style="margin: 0; font-size: 12px; color: #4F5B4C">一年</p><p style="margin: 4px 0 0; font-size: 15px; font-weight: 700">[兩] 期</p></div>
+</div>
+<button onClick="{{goPlan}}" style="min-height: 52px; border: 0; border-radius: 14px; background: #1E2A1F; color: #F7F3E8; font-size: 17px; font-weight: 700">選擇認養方案</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isPlan}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1; display: flex; flex-direction: column">
+<div style="padding: 12px 12px 0">
+<button onClick="{{goFarm}}" aria-label="返回" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="#1E2A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<div style="flex: 1; padding: 0 24px 32px; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-family: 'Noto Serif TC', Georgia, serif; font-size: 26px">選擇認養方案</h1>
+<p style="margin: 0; font-size: 15px; color: #4F5B4C">依一年吃多少米來認養，不用一次認養一整分地。</p>
+<button onClick="{{pickSingle}}" style="text-align: left; padding: 18px; border-radius: 16px; background: {{singleBg}}; border: 2px solid {{singleBorder}}; color: #1E2A1F">
+<span style="display: block; font-size: 18px; font-weight: 700">一人份</span>
+<span style="display: block; margin-top: 6px; font-size: 15px; color: #4F5B4C">一年約 42 公斤米 · 約 22 坪田</span>
+</button>
+<button onClick="{{pickFamily}}" style="text-align: left; padding: 18px; border-radius: 16px; background: {{familyBg}}; border: 2px solid {{familyBorder}}; color: #1E2A1F">
+<span style="display: block; font-size: 18px; font-weight: 700">一家一年份</span>
+<span style="display: block; margin-top: 6px; font-size: 15px; color: #4F5B4C">一年約 170 公斤米（4 口之家）· 約 88 坪田</span>
+</button>
+<div style="background: #EDE6D3; border-radius: 12px; padding: 14px; font-size: 14px; line-height: 1.6; color: #4F5B4C">每季寄一次現碾新米 · 價格待定<br>米量依 113 年每人食米 42.42 公斤估算</div>
+<button onClick="{{goName}}" style="margin-top: auto; min-height: 52px; border: 0; border-radius: 14px; background: #1E2A1F; color: #F7F3E8; font-size: 17px; font-weight: 700">下一步：幫田取名</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isName}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1; display: flex; flex-direction: column">
+<div style="padding: 12px 12px 0">
+<button onClick="{{goPlan}}" aria-label="返回" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="#1E2A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<div style="flex: 1; padding: 0 24px 32px; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-family: 'Noto Serif TC', Georgia, serif; font-size: 26px">幫你的田取個名字</h1>
+<p style="margin: 0; font-size: 15px; color: #4F5B4C">名字會掛在田邊的名牌上，整季都看得到。</p>
+<label for="fieldName" style="font-size: 14px; font-weight: 700">田的名字</label>
+<input id="fieldName" value="{{name}}" onChange="{{onName}}" maxlength="20" placeholder="例如：小禾家的田" style="min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #CFC6AE; background: #FBF8EF; font-size: 17px; font-family: inherit; color: #1E2A1F">
+<sc-if value="{{nameErr}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; font-size: 14px; color: #A3361F">請先輸入名字（1–20 字）</p>
+</sc-if>
+<div style="margin-top: 8px; align-self: center; padding: 12px 20px; background: #B8892A; border-radius: 8px; color: #1E2A1F; font-family: 'Noto Serif TC', Georgia, serif; font-size: 20px; font-weight: 700">{{plate}}</div>
+<button onClick="{{confirmName}}" style="margin-top: auto; min-height: 52px; border: 0; border-radius: 14px; background: #1E2A1F; color: #F7F3E8; font-size: 17px; font-weight: 700">完成認養</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isApp}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1; display: flex; flex-direction: column; min-height: 0">
+<div style="padding: 20px 24px 12px; border-bottom: 1px solid #E2DACA">
+<p style="margin: 0; font-size: 13px; color: #4F5B4C">[農家名字] · [縣市、鄉鎮] · {{planName}}</p>
+<h1 style="margin: 4px 0 0; font-family: 'Noto Serif TC', Georgia, serif; font-size: 24px">{{plate}}</h1>
+</div>
+<div style="flex: 1; overflow-y: auto; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 14px">
+
+<sc-if value="{{tabField}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end">
+<div><p style="margin: 0; font-size: 13px; color: #4F5B4C">目前階段</p><p style="margin: 2px 0 0; font-family: 'Noto Serif TC', Georgia, serif; font-size: 28px; font-weight: 700">{{stage.name}}</p></div>
+<div style="text-align: right"><p style="margin: 0; font-size: 15px; font-weight: 700">第 {{day}} 天</p><p style="margin: 2px 0 0; font-size: 13px; color: #4F5B4C">{{harvestText}}</p></div>
+</div>
+<div style="height: 250px; border-radius: 18px; background: {{stage.bg}}; padding: 18px 14px 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 6px">
+<sc-for list="{{plants}}" as="p" hint-placeholder-count="30">
+<div style="height: 36px; display: flex; align-items: flex-end; justify-content: center; gap: 2px">
+<div style="width: 2px; height: {{p.h3}}px; background: {{p.color}}; border-radius: 1px; transform: rotate(-10deg); transform-origin: bottom"></div>
+<div style="display: flex; flex-direction: column; align-items: center">
+<sc-if value="{{p.panicle}}" hint-placeholder-val="{{false}}"><div style="width: 6px; height: 10px; border-radius: 3px; background: {{p.pColor}}; margin-bottom: -1px"></div></sc-if>
+<div style="width: 2.5px; height: {{p.h}}px; background: {{p.color}}; border-radius: 1px"></div>
+</div>
+<div style="width: 2px; height: {{p.h2}}px; background: {{p.color}}; border-radius: 1px; transform: rotate(10deg); transform-origin: bottom"></div>
+</div>
+</sc-for>
+</div>
+<div style="align-self: flex-start; padding: 4px 10px; background: #F7F3E8; border-radius: 6px; font-size: 13px; font-weight: 700">{{plate}}</div>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6">{{stage.desc}}</p>
+<div style="background: #EDE6D3; border-radius: 14px; padding: 14px">
+<div style="display: flex; justify-content: space-between; font-size: 14px"><label for="daySlider" style="font-weight: 700">時間快轉（示範）</label><span style="color: #4F5B4C">插秧 → 收割</span></div>
+<input id="daySlider" type="range" min="0" max="120" step="1" value="{{day}}" onChange="{{onDay}}" style="width: 100%; margin-top: 10px">
+</div>
+<div style="border: 1.5px solid #CFC6AE; border-radius: 14px; padding: 14px; display: flex; gap: 12px; align-items: flex-start">
+<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><path d="M5 16V10a6 6 0 0112 0v6l1.5 2h-15z M9 20h4" fill="none" stroke="#7A5A14" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<div><p style="margin: 0; font-size: 13px; color: #4F5B4C">最新動態 · {{latest.label}}</p><p style="margin: 4px 0 0; font-size: 15px">{{latest.text}}</p></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{tabLog}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 20px">田間日誌</h2>
+<p style="margin: 0; font-size: 13px; color: #4F5B4C">示範資料。正式版由農家每兩週上傳一張照片與一句話。</p>
+<sc-for list="{{logs}}" as="log" hint-placeholder-count="3">
+<div style="display: flex; gap: 12px; padding: 12px; background: #FBF8EF; border: 1px solid #E2DACA; border-radius: 14px">
+<div style="width: 64px; height: 64px; flex: none; border-radius: 10px; background: {{log.color}}"></div>
+<div><p style="margin: 0; font-size: 13px; color: #4F5B4C">{{log.label}} · {{log.stageName}}</p><p style="margin: 4px 0 0; font-size: 15px; line-height: 1.5">{{log.text}}</p></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{tabRice}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 20px">我的米</h2>
+<div style="background: #EDE6D3; border-radius: 14px; padding: 16px">
+<p style="margin: 0; font-size: 13px; color: #4F5B4C">預估一年收到</p>
+<p style="margin: 2px 0 10px; font-family: 'Noto Serif TC', Georgia, serif; font-size: 30px; font-weight: 700">{{amount}} 公斤</p>
+<div style="height: 10px; border-radius: 5px; background: #D8CFB8; overflow: hidden"><div style="height: 10px; width: {{progressPct}}; background: #B8892A"></div></div>
+<p style="margin: 8px 0 0; font-size: 13px; color: #4F5B4C">生長進度 {{progressPct}} · {{harvestText}}</p>
+</div>
+<p style="margin: 0; font-size: 15px; font-weight: 700">每季寄送（現碾）</p>
+<sc-for list="{{shipments}}" as="sh" hint-placeholder-count="4">
+<div style="display: flex; justify-content: space-between; padding: 12px 14px; border: 1px solid #E2DACA; border-radius: 12px; font-size: 15px"><span>{{sh.label}}</span><span style="color: #4F5B4C">{{sh.kg}} 公斤</span></div>
+</sc-for>
+<sc-if value="{{harvested}}" hint-placeholder-val="{{false}}">
+<div style="border: 2px solid #B8892A; border-radius: 16px; padding: 18px; text-align: center">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #7A5A14">收成證書</p>
+<p style="margin: 8px 0 0; font-family: 'Noto Serif TC', Georgia, serif; font-size: 22px; font-weight: 700">{{plate}}</p>
+<p style="margin: 6px 0 0; font-size: 14px; color: #4F5B4C">與 [農家名字] 一起種完一季稻</p>
+</div>
+</sc-if>
+<sc-if value="{{notHarvested}}" hint-placeholder-val="{{true}}">
+<p style="margin: 0; font-size: 14px; color: #4F5B4C">收割後解鎖收成證書與這一季的回顧。</p>
+</sc-if>
+<button onClick="{{resetDemo}}" style="min-height: 44px; border: 1.5px solid #CFC6AE; border-radius: 12px; background: transparent; color: #1E2A1F; font-size: 15px">重新開始示範</button>
+</div>
+</sc-if>
+
+</div>
+<nav style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #E2DACA; background: #FBF8EF; padding-bottom: 18px">
+<button onClick="{{goTabField}}" style="min-height: 60px; border: 0; background: transparent; color: {{fieldTabColor}}; font-size: 13px; font-weight: {{fieldTabWeight}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 20V9 M11 12c-4 0-6-3-6-6 4 0 6 2 6 6z M11 10c0-4 2-6 6-6 0 3-2 6-6 6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>我的田</button>
+<button onClick="{{goTabLog}}" style="min-height: 60px; border: 0; background: transparent; color: {{logTabColor}}; font-size: 13px; font-weight: {{logTabWeight}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 3h10l2 2v14H5z M8 8h6 M8 12h6 M8 16h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>田間日誌</button>
+<button onClick="{{goTabRice}}" style="min-height: 60px; border: 0; background: transparent; color: {{riceTabColor}}; font-size: 13px; font-weight: {{riceTabWeight}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 8h12l-1 11H6z M8 8V6a3 3 0 016 0v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>我的米</button>
+</nav>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["intro","app"],"default":"intro"},"startDay":{"editor":"int","min":0,"max":120,"default":30},"startName":{"editor":null},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { screen: props.start === 'app' ? 'app' : 'intro', tab: 'field', plan: 'family', name: props.startName || '', nameErr: false, day: typeof props.startDay === 'number' ? props.startDay : 30 };
+  }
+  renderVals() {
+    const s = this.state;
+    const go = (screen) => () => this.setState({ screen });
+    const tab = (t) => () => this.setState({ tab: t });
+    const STAGES = [
+      { name: '插秧', from: 0, to: 9, desc: '秧苗剛種下，正在扎根，要等幾天才會轉綠。', bg: '#A9BFB0', color: '#7DB04E', h0: 8, h1: 12 },
+      { name: '分蘗', from: 10, to: 44, desc: '一株長出好幾個分枝，田慢慢變成一片綠。', bg: '#8FAF83', color: '#4F8A2E', h0: 13, h1: 22 },
+      { name: '幼穗形成', from: 45, to: 69, desc: '稻穗在莖裡成形，植株長得更高。', bg: '#7C9E6E', color: '#3E7428', h0: 23, h1: 28 },
+      { name: '抽穗', from: 70, to: 84, desc: '稻穗冒出來，開始開花。', bg: '#87A060', color: '#557F2A', h0: 28, h1: 30, panicle: true, pColor: '#A9B95A' },
+      { name: '乳熟到黃熟', from: 85, to: 109, desc: '稻穀越來越飽滿，田由綠轉金，稻穗低頭。', bg: '#C2AE68', color: '#A98A2A', h0: 30, h1: 30, panicle: true, pColor: '#D9B24A' },
+      { name: '收割', from: 110, to: 120, desc: '收割完成，稻穀送去烘乾，準備碾米寄送。', bg: '#CDBF96', color: '#9C8453', h0: 4, h1: 4 }
+    ];
+    const stageOf = (d) => STAGES.find((x) => d >= x.from && d <= x.to) || STAGES[5];
+    const day = s.day;
+    const st = stageOf(day);
+    const k = Math.min(1, (day - st.from) / Math.max(1, st.to - st.from));
+    const base = st.h0 + (st.h1 - st.h0) * k;
+    const vary = [0, 2, -1, 3, -2, 1, -2, 1, 2, -1, 0, 3, -1, 2, -2, 1, 3, -1, 0, 2, -2, 1, -1, 3, 2, 0, -2, 1, 2, -1];
+    const plants = vary.map((v, i) => {
+      const h = Math.max(3, Math.round(base + v));
+      return { id: i, h: h, h2: Math.max(3, Math.round(h * 0.82)), h3: Math.max(3, Math.round(h * 0.72)), color: st.color, panicle: !!st.panicle, pColor: st.pColor || st.color };
+    });
+    const LOGS = [
+      { day: 0, text: '插秧完成，這塊田今年由你認養。' },
+      { day: 7, text: '秧苗開始轉綠扎根。' },
+      { day: 25, text: '分蘗中，一株長出好幾個分枝。' },
+      { day: 50, text: '幼穗形成，田裡一片深綠。' },
+      { day: 72, text: '抽穗了，稻花開了。' },
+      { day: 95, text: '稻穗低頭，開始轉黃。' },
+      { day: 110, text: '收割完成，送去烘乾、碾米。' }
+    ];
+    const logs = LOGS.filter((l) => l.day <= day).reverse().map((l) => ({
+      day: l.day, text: l.text, label: '第 ' + l.day + ' 天', stageName: stageOf(l.day).name, color: stageOf(l.day).bg
+    }));
+    const latest = logs[0] || { label: '第 0 天', text: '插秧完成。' };
+    const amount = s.plan === 'single' ? 42 : 170;
+    const per = (amount / 4).toFixed(1);
+    const shipments = [1, 2, 3, 4].map((n) => ({ id: n, label: '第 ' + n + ' 次寄送', kg: per }));
+    const harvested = day >= 110;
+    const pct = Math.min(100, Math.round((day / 110) * 100)) + '%';
+    const on = '#1E2A1F', off = '#6B7464';
+    const sel = '#B8892A', unsel = '#D8D0BC';
+    return {
+      isIntro: s.screen === 'intro', isFarm: s.screen === 'farm', isPlan: s.screen === 'plan', isName: s.screen === 'name', isApp: s.screen === 'app',
+      goIntro: go('intro'), goFarm: go('farm'), goPlan: go('plan'), goName: go('name'),
+      pickSingle: () => this.setState({ plan: 'single' }), pickFamily: () => this.setState({ plan: 'family' }),
+      singleBorder: s.plan === 'single' ? sel : unsel, singleBg: s.plan === 'single' ? '#F3E7C4' : '#FBF8EF',
+      familyBorder: s.plan === 'family' ? sel : unsel, familyBg: s.plan === 'family' ? '#F3E7C4' : '#FBF8EF',
+      planName: s.plan === 'single' ? '一人份' : '一家一年份',
+      name: s.name, nameErr: s.nameErr,
+      onName: (e) => this.setState({ name: e.target.value, nameErr: false }),
+      plate: s.name.trim() ? s.name.trim() : '我的田',
+      confirmName: () => { if (!s.name.trim()) { this.setState({ nameErr: true }); return; } this.setState({ screen: 'app', tab: 'field' }); },
+      tabField: s.tab === 'field', tabLog: s.tab === 'log', tabRice: s.tab === 'rice',
+      goTabField: tab('field'), goTabLog: tab('log'), goTabRice: tab('rice'),
+      fieldTabColor: s.tab === 'field' ? on : off, fieldTabWeight: s.tab === 'field' ? 700 : 400,
+      logTabColor: s.tab === 'log' ? on : off, logTabWeight: s.tab === 'log' ? 700 : 400,
+      riceTabColor: s.tab === 'rice' ? on : off, riceTabWeight: s.tab === 'rice' ? 700 : 400,
+      day: day, stage: st, plants: plants, logs: logs, latest: latest,
+      onDay: (e) => this.setState({ day: Number(e.target.value) }),
+      harvestText: harvested ? '已收割' : '還有 ' + (110 - day) + ' 天收割',
+      amount: amount, shipments: shipments, progressPct: pct,
+      harvested: harvested, notHarvested: !harvested,
+      resetDemo: () => this.setState({ screen: 'intro', tab: 'field', plan: 'family', name: '', nameErr: false, day: 30 })
+    };
+  }
+}
+</script>
+</body>
+</html>
